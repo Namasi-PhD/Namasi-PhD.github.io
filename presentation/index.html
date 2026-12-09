@@ -456,6 +456,11 @@ dl.spec{font-size:23px;gap:24px 22px;grid-template-columns:130px minmax(0,1fr)}
 .achcmp .bv{font-size:24px}
 .achcmp .track > span{transition:width 1.2s cubic-bezier(.3,.6,.2,1)}
 .cmp45{transition:opacity .6s}
+
+.byline .authors{font-size:18px;color:var(--fg)}
+.byline sup{font-size:.62em;margin-left:1px;color:var(--accent);font-weight:600}
+.affil{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:720px}
+.affil sup{margin-right:5px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .seq-in{animation:none}
@@ -602,7 +607,7 @@ const MODULES = [
     <div class="label">University College Dublin · School of Computer Science</div>
     <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation beyond device limits'})}</h1>
     <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: Hamiltonian Auto Decomposition Optimisation Framework'})}</p>
-    <div class="byline"><strong>Namasi G. Sankar</strong><span>Doctoral candidate · with Georgios Miliotis and Simon Caton</span></div>
+    <div class="byline"><div class="authors"><strong>Namasi G. Sankar<sup>1,2,3,4</sup></strong> · Georgios Miliotis<sup>5</sup> · Simon Caton<sup>1,2,3,4</sup></div><ol class="affil"><li><sup>1</sup>School of Computer Science, University College Dublin, Ireland</li><li><sup>2</sup>QUAIL, Quantum Algorithmic Intelligence Lab, UCD School of Computer Science</li><li><sup>3</sup>Rinn AI, Research &amp; Innovation in Data Science and AI, Rinn Network, Ireland</li><li><sup>4</sup>C-QuEST, Centre for Quantum Engineering, Science, and Technology, University College Dublin, Ireland</li><li><sup>5</sup>Antimicrobial Resistance and Microbial Ecology Group, School of Medicine, University of Galway, Ireland</li></ol></div>
   </div>`,
   mount:(el, ctx) => mountIntro(el, ctx.a),
   notes:{general:'Open with the hook: quantum computers are promising but small. My work is about getting useful answers out of them anyway, and the test case is reading a real genome.', industry:'One-line pitch: a framework that lets today’s small quantum processors work on problems many times their size, demonstrated end to end on a real genome.', technical:'Two contributions: HADOF (decomposition with sampled marginals, plus its parallel HPQ variant) and its application to OLC genome assembly on real ONT data, run on ibm_torino.'} },
