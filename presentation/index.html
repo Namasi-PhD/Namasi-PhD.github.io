@@ -593,7 +593,7 @@ const MODULES = [
 { id:'title', sec:'intro', name:'Title', desc:'Talk title, framing line and authors',
   when:{general:10, industry:10, technical:10}, bare:true,
   render:a => `<div class="title"><canvas id="intro" width="840" height="1040" style="position:absolute;right:56px;top:96px;width:420px;height:520px" aria-label="A Bloch sphere: one qubit’s state vector is rotated by a sequence of gates, leaving a coloured trail"></canvas>
-    <div class="label">${a === 'quail' ? 'Prepared for NASA QuAIL · University College Dublin' : 'University College Dublin · School of Computer Science'}</div>
+    <div class="label">University College Dublin · School of Computer Science</div>
     <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation past the qubit limit, on IBM hardware'})}</h1>
     <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: what the decomposition does, what ran on real devices, what those runs showed, and what scales now versus later.'})}</p>
     <div class="byline"><strong>Namasi G. Sankar</strong><span>Doctoral candidate · with Georgios Miliotis and Simon Caton</span></div>
