@@ -450,6 +450,12 @@ dl.spec{font-size:23px;gap:24px 22px;grid-template-columns:130px minmax(0,1fr)}
 .ovbar span{padding-left:14px;white-space:nowrap;overflow:hidden}
 .ovbar .o1{background:#A8A9B1}
 .ovbar .o2{background:linear-gradient(90deg,var(--blue),var(--purple))}
+
+.achcmp .track{height:18px}
+.achcmp .bl{font-size:21px}
+.achcmp .bv{font-size:24px}
+.achcmp .track > span{transition:width 1.2s cubic-bezier(.3,.6,.2,1)}
+.cmp45{transition:opacity .6s}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .seq-in{animation:none}
@@ -594,8 +600,8 @@ const MODULES = [
   when:{general:10, industry:10, technical:10}, bare:true,
   render:a => `<div class="title"><canvas id="intro" width="840" height="1040" style="position:absolute;right:56px;top:96px;width:420px;height:520px" aria-label="A Bloch sphere: one qubit’s state vector is rotated by a sequence of gates, leaving a coloured trail"></canvas>
     <div class="label">University College Dublin · School of Computer Science</div>
-    <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation past the qubit limit, on IBM hardware'})}</h1>
-    <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: what the decomposition does, what ran on real devices, what those runs showed, and what scales now versus later.'})}</p>
+    <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation beyond device limits'})}</h1>
+    <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: Hamiltonian Auto Decomposition Optimisation Framework'})}</p>
     <div class="byline"><strong>Namasi G. Sankar</strong><span>Doctoral candidate · with Georgios Miliotis and Simon Caton</span></div>
   </div>`,
   mount:(el, ctx) => mountIntro(el, ctx.a),
@@ -1034,12 +1040,13 @@ const AACHEN = { id:'aachen', sec:'scale', name:'Topology-aware HADOF', desc:'Pr
   render:a => `<h2>${by(a,{general:'Now using almost the whole quantum computer at once', all:'Topology-aware HADOF on ibm_aachen'})}</h2>
     <p class="lede">${by(a,{general:'Our newest version, not yet published: each circuit now uses almost all of IBM’s 156-qubit processor, on problems with tens of thousands of variables.', all:'Preliminary; method unpublished. Circuits grow from 5 to 150 qubits, filling the device: a fully dense 45,000-variable QUBO, about 1.01 billion couplings, ran as 300 circuits.'})}</p>
     <div class="label" style="color:var(--red)">Preliminary · method unpublished</div>
-    <div class="body cols2 ach" style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px">
+    <div class="body achcmp" id="achcmp"><div class="bars" style="grid-template-columns:minmax(0,280px) minmax(0,1fr) 120px;gap:30px 22px"><div class="bl">Qubits on ibm_torino</div><div class="track" style="--bc:var(--silver)"><span id="cb0" style="width:0"></span></div><div class="bv">133</div><div class="bl">HADOF benchmark<small>largest published QUBO</small></div><div class="track" style="--bc:var(--warm)"><span id="cb1" style="width:0"></span></div><div class="bv">500</div><div class="bl">Genome assembly<small>QUBO variables</small></div><div class="track" style="--bc:var(--warm)"><span id="cb2" style="width:0"></span></div><div class="bv">2,313</div><div class="bl cmp45">Topology-aware HADOF<small>dense QUBO on ibm_aachen</small></div><div class="track cmp45" style="--bc:var(--accent)"><span id="cb3" style="width:0"></span></div><div class="bv cmp45">45,000</div></div><div class="caption" id="cmpcap" style="margin-top:18px"></div><i${S(1)} hidden></i><i${S(2)} hidden></i></div>
+    <div class="body cols2 ach" id="achmain" hidden style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start">
         <div style="display:flex;flex-direction:column;gap:8px"><div class="label">Published HADOF</div><svg id="hxA" viewBox="0 0 300 290" style="width:100%;height:auto" aria-label="156-qubit lattice with a 5-qubit window moving across it"></svg><div class="hxn"><b>5</b>qubits per circuit</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px"${S(1)}><div class="label">Topology-aware</div><svg id="hxB" viewBox="0 0 300 290" style="width:100%;height:auto" aria-label="156-qubit lattice with 150 qubits lit"></svg><div class="hxn"><b>150</b>qubits per circuit</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px"${S(3)}><div class="label">Topology-aware</div><svg id="hxB" viewBox="0 0 300 290" style="width:100%;height:auto" aria-label="156-qubit lattice with 150 qubits lit"></svg><div class="hxn"><b>150</b>qubits per circuit</div></div>
       </div>
-      <div${S(2)}><table class="rt">
+      <div${S(4)}><table class="rt">
         <thead><tr><th>Dense random QUBO</th><th>22,350 vars</th><th>45,000 vars</th></tr></thead>
         <tbody>
           <tr class="hl"><td>QAOA-HADOF on ibm_aachen<br><span class="cite">quality vs full SA</span></td><td class="num">52.6%</td><td class="num">49.1%</td></tr>
@@ -1050,7 +1057,7 @@ const AACHEN = { id:'aachen', sec:'scale', name:'Topology-aware HADOF', desc:'Pr
     </div>
     <div class="src">ibm_aachen · 156-qubit Heron r2 · lattice drawn for illustration, not the actual qubit assignment</div>`,
   mount:el => mountAachen(el),
-  notes:{general:'Left: the old version used 5 qubits at a time. Press, and the new version lights up almost the whole processor. This is unpublished, so results only.', all:'Results only; the method is unpublished, so keep the how for conversation. Read the table in pairs: the same groups solved by SA reach 98.5–98.8% of full SA and run 8–9× faster, so the decomposition itself is sound. The QAOA subsolver at 150-qubit width reaches about half: that is the hardware gap.', quail:'Results only; the method is unpublished, so offer to discuss it rather than show it. The pairing is the point for this group: identical groups, SA subsolver 98.5–98.8%, QAOA subsolver 49–53%. Decomposition is not the bottleneck; subsolver fidelity at 150-qubit width is.'} };
+  notes:{general:'First two presses compare sizes at the same scale, then zoom out to the 45,000-variable run. Left: the old version used 5 qubits at a time. Press, and the new version lights up almost the whole processor. This is unpublished, so results only.', all:'Presses: same-scale size comparison; zoom out to 45,000; lattices; topology-aware lattice; table. Results only; the method is unpublished, so keep the how for conversation. Read the table in pairs: the same groups solved by SA reach 98.5–98.8% of full SA and run 8–9× faster, so the decomposition itself is sound. The QAOA subsolver at 150-qubit width reaches about half: that is the hardware gap.', quail:'Results only; the method is unpublished, so offer to discuss it rather than show it. The pairing is the point for this group: identical groups, SA subsolver 98.5–98.8%, QAOA subsolver 49–53%. Decomposition is not the bottleneck; subsolver fidelity at 150-qubit width is.'} };
 
 const LESSONS = { id:'lessons', sec:'lessons', name:'What the runs showed', desc:'Three findings from hardware, one number each: shallow beats wide, energy ≠ answer, the subsolver sets the ceiling',
   when:{general:0, industry:45, technical:20},
@@ -1095,7 +1102,7 @@ const SCALEMOD = { id:'hadof-scale', sec:'genome', name:'Splitting the genome pr
       <div class="caption" id="sccap"></div><i${S(3)} hidden></i>
     </div>`,
   mount:(el, ctx) => mountScale(el, ctx.a),
-  notes:{general:'Three presses. The graph on the left is the real problem: every line is a yes/no choice. It is 17 times bigger than the quantum computer on the right. HADOF splits it into pieces, solves the pieces three qubits at a time, and stitches the answers into one.', all:'Three presses: split into blocks; the sweep, 771 three-qubit circuits per iteration, with processed variables settling; then the stitched solution. The graph is drawn from synthetic positions with the real counts (524 nodes, 2,313 edges); the lattice is illustrative.', quail:'Three presses. Real counts, synthetic layout. Point out the circuit counter: 771 three-qubit circuits per iteration, on a 133-qubit device, with no variational loop. This is the run whose results come next.'} };
+  notes:{general:'Three presses. The graph on the left is the real problem: every line is a yes/no choice, 17 times more than the quantum computer has qubits. HADOF splits it into pieces. Watch one piece lift out, land on three qubits, get solved, and fly back with its answer; then the rest run quickly. Finally the answers are stitched into one.', all:'Three presses: split into blocks; the sweep, 771 three-qubit circuits per iteration, with processed variables settling; then the stitched solution. The graph is drawn from synthetic positions with the real counts (524 nodes, 2,313 edges); the lattice is illustrative.', quail:'Three presses. Real counts, synthetic layout. Point out the circuit counter: 771 three-qubit circuits per iteration, on a 133-qubit device, with no variational loop. This is the run whose results come next.'} };
 
 const insertAfter = (id, m) => { const k = MODULES.findIndex(x => x.id === id); MODULES.splice(k + 1, 0, m); };
 insertAfter('hpq', KINGSTON); insertAfter('assembly-problem', SCALEMOD); insertAfter('assembly-results', TORINO); insertAfter('insight', AACHEN); insertAfter('aachen', LESSONS); insertAfter('lessons', STATUS); insertAfter('limits', COLLAB);
@@ -1236,33 +1243,65 @@ function mountScale(el, a){
   const BR = [[0,4,8,12],[2,6,10,14],[0,4,8,12,14],[2,6,10,14,0],[0,4,8,12,6],[2,6,10,14,12]];
   BR.forEach((cols, r) => cols.forEach(c => { Q.push([LX + c*sx + (cols.length > 4 && c === cols[4] ? sx/2 : 0), LY + r*sy + sy/2]); QE.push([r*15 + c, Q.length - 1], [Q.length - 1, (r+1)*15 + c]); }));
   const PAL = ['--accent','--green','--warm','--red','--teal','--gold','--nC'];
-  let stage = 0, prog = 0, raf = 0, qlit = [];
-  const draw = () => {
-    const fg = css('--fg'), mu = css('--muted'), ln = css('--line'), ac = css('--accent'), sf = css('--surface');
+  const NB = Math.ceil(E.length/3), SLOW = 4, BD = 2600, FF = 4200;
+  const ease = q => q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2)/2;
+  const done = new Uint8Array(E.length);
+  const blk = b => [3*b, 3*b + 1, 3*b + 2].filter(k => k < E.length);
+  const tq = b => { const r = (b*3 + 1) % 7, c = 2 + (b*4) % 10; return [r*15 + c, r*15 + c + 1, r*15 + c + 2]; };
+  const mp = k => [(P[E[k].i][0] + P[E[k].j][0])/2, (P[E[k].i][1] + P[E[k].j][1])/2];
+  const cen = idx => { const m = idx.map(mp); return [m.reduce((x, p) => x + p[0], 0)/m.length, m.reduce((x, p) => x + p[1], 0)/m.length]; };
+  let stage = 0, raf = 0, t0 = 0, R2 = rng(5);
+  const draw = (fly, lit, counter) => {
+    const fg = css('--fg'), mu = css('--muted'), ln = css('--line'), ac = css('--accent'), sf = css('--surface'), sil = css('--silver');
     g.clearRect(0, 0, W, H); g.lineCap = 'round';
-    E.forEach((e, k) => { const [x1, y1] = P[e.i], [x2, y2] = P[e.j];
+    const skip = fly && fly.p < .9 ? new Set(fly.idx) : null;
+    E.forEach((e, k) => { if (skip && skip.has(k)) return; const [x1, y1] = P[e.i], [x2, y2] = P[e.j];
       let col = mu, w = .8, al = .45;
       if (stage === 1){ col = css(PAL[e.c % PAL.length]); al = .55; w = 1.1; }
-      if (stage === 2){ if (k < prog){ col = e.t ? fg : mu; al = e.t ? .9 : .12; w = e.t ? 1.4 : .7; } else { col = css(PAL[e.c % PAL.length]); al = .32; w = 1; } if (k >= prog && k < prog + 3){ col = ac; al = 1; w = 3; } }
+      if (stage === 2){ if (done[k]){ col = e.t ? fg : mu; al = e.t ? .85 : .1; w = e.t ? 1.4 : .7; } else { col = css(PAL[e.c % PAL.length]); al = .3; w = 1; } }
       if (stage === 3){ col = e.t ? ac : mu; al = e.t ? .95 : .07; w = e.t ? 1.7 : .6; }
       g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); });
     g.globalAlpha = 1; g.fillStyle = stage === 3 ? ac : fg;
-    P.forEach(p => { g.globalAlpha = stage === 3 ? .8 : .7; g.beginPath(); g.arc(p[0], p[1], 1.5, 0, 7); g.fill(); });
+    P.forEach(p => { g.globalAlpha = stage === 3 ? .8 : .65; g.beginPath(); g.arc(p[0], p[1], 1.5, 0, 7); g.fill(); });
     g.globalAlpha = 1; g.strokeStyle = ln; g.lineWidth = 1.5;
     QE.forEach(([u, v]) => { g.beginPath(); g.moveTo(...Q[u]); g.lineTo(...Q[v]); g.stroke(); });
-    Q.forEach((q, i) => { const on = qlit.includes(i); g.beginPath(); g.arc(q[0], q[1], 5.5, 0, 7); g.fillStyle = on ? ac : sf; g.fill(); g.strokeStyle = on ? ac : mu; g.lineWidth = 1.2; g.stroke(); });
-    if (stage === 2 && prog < E.length){ g.font = `500 15px ${css('--mono')}`; g.fillStyle = mu; g.textAlign = 'left'; g.fillText(`circuit ${Math.min(771, Math.floor(prog/3) + 1)} of 771 · 3 qubits`, LX, LY + 6*sy + 46); }
+    Q.forEach((q, i) => { const c = lit && lit.get(i); g.beginPath(); g.arc(q[0], q[1], c ? 7 : 5.5, 0, 7); g.fillStyle = c || sf; g.fill(); g.strokeStyle = c || mu; g.lineWidth = 1.2; g.stroke(); });
+    if (fly){ const {idx, p, c0, qc, qs, vals} = fly;
+      if (p < .3){ const f = ease(p/.3), sc = 1 + 2.6*f, cx = c0[0] + (qc[0] - c0[0])*f, cy = c0[1] + (qc[1] - c0[1])*f - Math.sin(Math.PI*f)*60;
+        g.strokeStyle = ac; g.lineWidth = 3; g.save(); g.shadowColor = ac; g.shadowBlur = 10;
+        idx.forEach(k => { const e = E[k]; g.beginPath(); g.moveTo(cx + (P[e.i][0] - c0[0])*sc, cy + (P[e.i][1] - c0[1])*sc); g.lineTo(cx + (P[e.j][0] - c0[0])*sc, cy + (P[e.j][1] - c0[1])*sc); g.stroke(); }); g.restore();
+        g.strokeStyle = ac; g.globalAlpha = .5; g.setLineDash([3, 3]); g.lineWidth = 1.2; idx.forEach(k => { const e = E[k]; g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
+      else if (p >= .66 && p < .9){ const f = ease((p - .66)/.24);
+        idx.forEach((k, n) => { const [mx, my] = mp(k), [qx, qy] = Q[qs[n]]; g.fillStyle = vals[n] ? ac : sil; g.beginPath(); g.arc(qx + (mx - qx)*f, qy + (my - qy)*f - Math.sin(Math.PI*f)*40, 5, 0, 7); g.fill(); }); }
+      else if (p >= .9){ g.save(); g.shadowColor = ac; g.shadowBlur = 12; g.lineWidth = 2.6; idx.forEach((k, n) => { const e = E[k]; g.strokeStyle = vals[n] ? ac : sil; g.globalAlpha = 1 - (p - .9)/.1*.6; g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.restore(); g.globalAlpha = 1; }
+    }
+    if (counter){ g.font = `500 15px ${css('--sans')}`; g.fillStyle = mu; g.textAlign = 'left'; g.fillText(counter, LX, LY + 6*sy + 46); }
   };
   const caps = a === 'general'
-    ? ['The real problem: 2,313 yes/no choices. The quantum computer has 133 qubits.', 'HADOF splits it into small pieces', 'Each piece fits on 3 qubits: solve them one by one', 'Stitch the answers together: solved']
-    : ['2,313 binary variables; ibm_torino has 133 qubits', 'Split into blocks of variables', 'One iteration: 771 three-qubit circuits, each seeing the rest through marginals', 'Stitched: one global candidate'];
-  const sweep = () => { cancelAnimationFrame(raf); prog = 0; const t0 = performance.now(), DUR = 6500;
-    const tick = t => { const f = Math.min(1, (t - t0)/DUR); prog = Math.floor(f*E.length/3)*3; const b = Math.min(132, Math.floor(R()*126)); qlit = [b, b + 1, b + 2].filter(x => x < 105 && (x % 15) < 13 ? true : x < 133); draw(); if (f < 1) raf = requestAnimationFrame(tick); else { qlit = []; draw(); } };
-    if (RM){ prog = E.length; draw(); } else raf = requestAnimationFrame(tick); };
-  const set = s => { stage = Math.min(s, 3); cancelAnimationFrame(raf); qlit = [];
+    ? ['The real problem: 2,313 yes/no choices. The quantum computer has 133 qubits.', 'HADOF splits it into small pieces', 'Each piece goes to the quantum computer, is solved, and comes back', 'Stitch the answers together: solved']
+    : ['2,313 binary variables; ibm_torino has 133 qubits', 'Split into blocks of variables', 'Each block: pulled out, solved on 3 qubits, put back; 771 circuits per iteration', 'Stitched: one global candidate'];
+  const run = () => { cancelAnimationFrame(raf); done.fill(0); t0 = 0; R2 = rng(5);
+    const tick = ts => { if (!t0) t0 = ts; const t = ts - t0;
+      if (t < SLOW*BD){ const b = Math.floor(t/BD), p = (t % BD)/BD, idx = blk(b), qs = tq(b), vals = idx.map(k => E[k].t);
+        const c0 = cen(idx), qc = [(Q[qs[0]][0] + Q[qs[2]][0])/2, Q[qs[0]][1]];
+        for (let bb = 0; bb < b; bb++) blk(bb).forEach(k => done[k] = 1);
+        if (p >= .9) idx.forEach(k => done[k] = 1);
+        const lit = new Map(), ac = css('--accent'), sil = css('--silver');
+        if (p >= .3 && p < .4) qs.forEach(q => lit.set(q, ac));
+        else if (p >= .4 && p < .56) qs.forEach(q => lit.set(q, R2() < .5 ? ac : sil));
+        else if (p >= .56 && p < .7) qs.forEach((q, n) => lit.set(q, vals[n] ? ac : sil));
+        draw({idx, p, c0, qc, qs, vals}, lit, `circuit ${b + 1} of 771 · 3 qubits`);
+        raf = requestAnimationFrame(tick); return; }
+      const f = Math.min(1, (t - SLOW*BD)/FF), nb = SLOW + Math.floor(f*(NB - SLOW));
+      for (let bb = 0; bb < nb; bb++) blk(bb).forEach(k => done[k] = 1);
+      const lit = new Map(); if (f < 1){ const qs = tq(nb); qs.forEach(q => lit.set(q, css('--accent'))); }
+      draw(null, lit, f < 1 ? `circuit ${Math.min(771, nb + 1)} of 771 · 3 qubits` : '771 of 771 circuits · iteration complete');
+      if (f < 1) raf = requestAnimationFrame(tick); };
+    if (RM){ done.fill(1); draw(null, null, '771 of 771 circuits'); } else raf = requestAnimationFrame(tick); };
+  const set = s => { stage = Math.min(s, 3); cancelAnimationFrame(raf);
     mid.classList.toggle('ok', stage === 3); mid.innerHTML = stage === 3 ? '<span class="gt">✓</span><small>solved</small>' : '<span class="gt">&gt;</span><small>17× too big</small>';
     cap.textContent = caps[stage];
-    if (stage === 2) sweep(); else { prog = stage === 3 ? E.length : 0; draw(); } };
+    if (stage === 2) run(); else { done.fill(stage === 3 ? 1 : 0); draw(null, null, ''); } };
   set(0);
   return {step:set, stop:() => cancelAnimationFrame(raf)};
 }
@@ -1335,7 +1374,12 @@ function mountAachen(el){
   let k = 0; const tick = () => { A.forEach(c => c.classList.remove('lit')); const r = k % 8, c0 = (k*5) % 12; for (let i = 0; i < 5; i++) A[r*16 + c0 + i].classList.add('lit'); k++; };
   tick(); const t = RM ? null : setInterval(tick, 750);
   const fill = on => B.forEach((c, i) => { c.style.transitionDelay = on ? (H.nodes[i].x*0.055 + H.nodes[i].y*0.012).toFixed(3) + 's' : '0s'; c.classList.toggle('lit', on && !idle.has(i)); });
-  return {step:s => fill(s >= 1), stop:() => clearInterval(t)};
+  const cmp = $('#achcmp', el), main = $('#achmain', el), NV = [133, 500, 2313, 45000], cap = $('#cmpcap', el);
+  const bars = s => { const mx = s >= 1 ? 45000 : 2400;
+    NV.forEach((v, i) => { $('#cb' + i, el).style.width = (i === 3 && s < 1) ? '0%' : Math.max(.5, v/mx*100).toFixed(2) + '%'; });
+    el.querySelectorAll('.cmp45').forEach(n => n.style.opacity = s >= 1 ? 1 : 0);
+    cap.textContent = s >= 1 ? 'Zoomed out about 19×: the 45,000-variable run on ibm_aachen' : 'Same scale as the hardware-gap slide'; };
+  return {step:s => { cmp.hidden = s >= 2; main.hidden = s < 2; if (s < 2) requestAnimationFrame(() => bars(s)); fill(s >= 3); }, stop:() => clearInterval(t)};
 }
 
 function mountKingston(el){
