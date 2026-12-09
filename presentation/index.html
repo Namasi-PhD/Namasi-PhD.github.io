@@ -111,6 +111,8 @@ svg text{font-family:var(--mono)}
 
 [data-s]{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
 [data-s].on{opacity:1;transform:none}
+html.share .stage *,html.share .stage *::before,html.share .stage *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+html.share [data-s]{transform:none}
 
 /* title */
 .title{position:absolute;inset:0;padding:64px 72px 0;display:flex;flex-direction:column;gap:22px}
@@ -519,6 +521,7 @@ dl.spec{font-size:23px;gap:24px 22px;grid-template-columns:130px minmax(0,1fr)}
     <button type="button" class="btn" id="bNotes" aria-pressed="false">Speaker notes <kbd class="kbdhint">N</kbd></button>
     <button type="button" class="btn" id="bFull">Present <kbd class="kbdhint">F</kbd></button>
     <button type="button" class="btn" id="bWin" title="Hide all controls but stay in this window, for sharing one window in a call">Slides only <kbd class="kbdhint">W</kbd></button>
+    <button type="button" class="btn" id="bShare" aria-pressed="false" title="Animations change in held steps instead of continuous motion, so they stay sharp when screen sharing">Share-friendly <kbd class="kbdhint">S</kbd></button>
     <button type="button" class="btn" id="bPres" title="Open a second window with the script, timer and controls; it stays in sync with this one">Presenter view <kbd class="kbdhint">P</kbd></button>
     <span class="count" id="ptimer" hidden title="Time since the presenter view opened; click to reset">0:00</span>
   </header>
@@ -555,6 +558,9 @@ dl.spec{font-size:23px;gap:24px 22px;grid-template-columns:130px minmax(0,1fr)}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// share-friendly mode: animations change in held steps instead of continuous motion, so screen sharing stays sharp
+let SHARE = (() => { try { const q = new URLSearchParams(location.search); return q.has('share') ? q.get('share') !== '0' : localStorage.getItem('hadof-share') === '1'; } catch(e){ return false; } })();
+document.documentElement.classList.toggle('share', SHARE);
 const fmt = n => n.toLocaleString('en-IE');
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const tech = a => a === 'technical' || a === 'quail';
@@ -917,7 +923,7 @@ const MODULES = [
     </div>
     <div class="callout" style="font-size:17px"${S(tech(a) ? 3 : 2)}>${by(a,{general:'First circular bacterial chromosome on a quantum computer · over 100× larger than before', all:'First circular bacterial chromosome on quantum hardware · over 100× larger than previous demonstrations'})}</div>`,
   mount:el => { const arc = $('#rarc', el), pc = $('#rpct', el), T = 99.348; let raf = 0;
-    if (RM){ arc.style.strokeDasharray = `${T} 100`; pc.textContent = T.toFixed(3) + '%'; return {}; }
+    if (RM || SHARE){ arc.style.strokeDasharray = `${T} 100`; pc.textContent = T.toFixed(3) + '%'; return {}; }
     const t0 = performance.now(), D = 2400, tick = t => { const f = Math.min(1, (t - t0)/D), e = 1 - Math.pow(1 - f, 3), v = T*e; arc.style.strokeDasharray = `${v.toFixed(3)} 100`; pc.textContent = v.toFixed(3) + '%'; if (f < 1) raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick); return {stop:() => cancelAnimationFrame(raf)}; },
   notes:{general:'Let the ring fill: that is the chromosome, and 99.3% of it came back from a real, noisy quantum computer. Previous quantum demonstrations were a few thousand letters; this is over seven million.', industry:'The proof point: real data, real hardware, standard pipeline, 99.348% genome fraction and no duplication, on a problem 17 times bigger than the device.', technical:'Best hardware sample: 99.348% genome fraction, duplication ratio 1.0. SA and ideal-simulation HADOF both recover 100%. All QUBO routes keep fewer reads after repair (206–263) than Unicycler (509) and still recover the genome. The yield caveat (2 of 5,000 hardware samples above the bar) is on the ibm_torino slide.'} },
@@ -1171,7 +1177,7 @@ function mountLandscape(el){
   const ball = $('#ball', svg), tun = $('#tun', svg); let raf = null;
   const place = (x, y, c) => { ball.setAttribute('cx', x); ball.setAttribute('cy', y); ball.setAttribute('class', c); };
   const at = x => [X(x), Y(f(x)) - 14];
-  const anim = (dur, fn) => { cancelAnimationFrame(raf); if (RM){ fn(1); return; } const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0)/dur); fn(k); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
+  const anim = (dur, fn) => { cancelAnimationFrame(raf); if (RM || SHARE){ fn(1); return; } const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0)/dur); fn(k); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
   const ease = k => 1 - Math.pow(1 - k, 3);
   const set = s => {
     if (s <= 0){ cancelAnimationFrame(raf); place(...at(x0), 'f-warm'); tun.setAttribute('x2', X(xl)); tun.setAttribute('y2', Y(f(xl)) - 14); }
@@ -1197,7 +1203,7 @@ function mountMatrix(el){
   const bits = s => Array.from({length:n}, (_, i) => s>>(n-1-i) & 1);
   const run = () => { clearInterval(timer); let s = 0, best = Infinity, bs = null;
     const tick = () => { const x = bits(s), e = E(x); qx.textContent = x.join(''); qe.textContent = e.toFixed(2); show(x); if (e < best){ best = e; bs = x.join(''); qbx.textContent = bs; qbe.textContent = best.toFixed(2); } s++; if (s >= 64){ clearInterval(timer); show(bits(parseInt(bs, 2))); qx.textContent = bs; qe.textContent = best.toFixed(2); } };
-    if (RM){ while (s < 64) tick(); } else timer = setInterval(tick, 55); };
+    if (RM){ while (s < 64) tick(); } else timer = setInterval(tick, SHARE ? 220 : 55); };
   return {step:s => { if (s >= 2) run(); else { clearInterval(timer); show(new Array(n).fill(0)); } }, stop:() => clearInterval(timer)};
 }
 
@@ -1251,7 +1257,7 @@ function mountHadof(el, a){
     if (tick >= G*SW) stop();
   };
   const stop = () => { clearInterval(timer); timer = null; bP.textContent = 'Play'; };
-  const play = () => { if (timer){ stop(); return; } if (tick >= G*SW) reset(); bP.textContent = 'Pause'; stepOnce(); timer = setInterval(stepOnce, 620); };
+  const play = () => { if (timer){ stop(); return; } if (tick >= G*SW) reset(); bP.textContent = 'Pause'; stepOnce(); timer = setInterval(stepOnce, SHARE ? 850 : 620); };
   bP.addEventListener('click', play);
   $('#hstep', el).addEventListener('click', () => { stop(); stepOnce(); });
   $('#hreset', el).addEventListener('click', reset);
@@ -1282,7 +1288,7 @@ function mountScale(el, a){
   const BR = [[0,4,8,12],[2,6,10,14],[0,4,8,12,14],[2,6,10,14,0],[0,4,8,12,6],[2,6,10,14,12]];
   BR.forEach((cols, r) => cols.forEach(c => { Q.push([LX + c*sx + (cols.length > 4 && c === cols[4] ? sx/2 : 0), LY + r*sy + sy/2]); QE.push([r*15 + c, Q.length - 1], [Q.length - 1, (r+1)*15 + c]); }));
   const PAL = ['--accent','--green','--warm','--red','--teal','--gold','--nC'];
-  const NB = Math.ceil(E.length/3), SLOW = 4, BD = 1400, FF = 4200;
+  const NB = Math.ceil(E.length/3), SLOW = 4, BD = SHARE ? 2000 : 1400, FF = 4200;
   const ease = q => q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2)/2;
   const done = new Uint8Array(E.length);
   const blk = b => [3*b, 3*b + 1, 3*b + 2].filter(k => k < E.length);
@@ -1312,7 +1318,11 @@ function mountScale(el, a){
     QE.forEach(([u, v]) => { g.beginPath(); g.moveTo(...Q[u]); g.lineTo(...Q[v]); g.stroke(); });
     Q.forEach((q, i) => { const c = lit && lit.get(i); g.beginPath(); g.arc(q[0], q[1], c ? 7 : 5.5, 0, 7); g.fillStyle = c || sf; g.fill(); g.strokeStyle = c || mu; g.lineWidth = 1.2; g.stroke(); });
     if (fly){ const {idx, p, c0, qc, qs, vals} = fly, ec = k => css(PAL[E[k].c % PAL.length]), bc = ec(idx[0]);
-      if (p < .3){ const f = ease(p/.3), sc = 1 + 2.6*f, cx = c0[0] + (qc[0] - c0[0])*f, cy = c0[1] + (qc[1] - c0[1])*f - Math.sin(Math.PI*f)*60;
+      if (SHARE){ const back = p >= .9; g.save(); g.lineWidth = back ? 3 : 4.5;
+        idx.forEach((k, n) => { const e = E[k]; g.strokeStyle = back && !vals[n] ? sil : ec(k); g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); });
+        if (p >= .3 && p < .9){ g.strokeStyle = bc; g.lineWidth = 2; g.setLineDash([6, 6]); g.globalAlpha = .75; g.beginPath(); g.moveTo(c0[0], c0[1]); g.lineTo(qc[0], qc[1] - 12); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
+        g.restore(); }
+      else if (p < .3){ const f = ease(p/.3), sc = 1 + 2.6*f, cx = c0[0] + (qc[0] - c0[0])*f, cy = c0[1] + (qc[1] - c0[1])*f - Math.sin(Math.PI*f)*60;
         g.lineWidth = 3; g.save(); g.shadowBlur = 10;
         idx.forEach(k => { const e = E[k]; g.strokeStyle = g.shadowColor = ec(k); g.beginPath(); g.moveTo(cx + (P[e.i][0] - c0[0])*sc, cy + (P[e.i][1] - c0[1])*sc); g.lineTo(cx + (P[e.j][0] - c0[0])*sc, cy + (P[e.j][1] - c0[1])*sc); g.stroke(); }); g.restore();
         g.globalAlpha = .5; g.setLineDash([3, 3]); g.lineWidth = 1.2; idx.forEach(k => { const e = E[k]; g.strokeStyle = ec(k); g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
@@ -1333,11 +1343,11 @@ function mountScale(el, a){
         if (p >= .9) idx.forEach(k => done[k] = 1);
         const lit = new Map(), ac = css(PAL[E[idx[0]].c % PAL.length]), sil = css('--silver');
         if (p >= .3 && p < .4) qs.forEach(q => lit.set(q, ac));
-        else if (p >= .4 && p < .56) qs.forEach(q => lit.set(q, R2() < .5 ? ac : sil));
+        else if (p >= .4 && p < .56) qs.forEach(q => lit.set(q, SHARE ? ac : (R2() < .5 ? ac : sil)));
         else if (p >= .56 && p < .7) qs.forEach((q, n) => lit.set(q, vals[n] ? ac : sil));
         draw({idx, p, c0, qc, qs, vals}, lit, `circuit ${b + 1} of 771 · 3 qubits`);
         raf = requestAnimationFrame(tick); return; }
-      const f = Math.min(1, (t - SLOW*BD)/FF), nb = Math.floor(f*NB);
+      const f0 = Math.min(1, (t - SLOW*BD)/FF), f = SHARE && f0 < 1 ? Math.floor(f0*8)/8 : f0, nb = Math.floor(f*NB);
       DEMO.forEach(d => d.forEach(k => done[k] = 1)); for (let bb = 0; bb < nb; bb++) blk(bb).forEach(k => done[k] = 1);
       const lit = new Map(); if (f < 1){ const qs = tq(nb), k0 = Math.min(E.length - 1, 3*nb); qs.forEach(q => lit.set(q, css(PAL[E[k0].c % PAL.length]))); }
       draw(null, lit, f < 1 ? `circuit ${Math.min(771, SLOW + 1 + Math.floor(f*(NB - SLOW - 1)))} of 771 · 3 qubits` : '771 of 771 circuits · iteration complete');
@@ -1398,8 +1408,11 @@ function mountIntro(el, a){
     if (gi > 0 || f > 0){ const xa = x0 + 3, xb = x0 + gi*w + 3 + (w - 6)*Math.min(1, f/0.72); const pr = g.createLinearGradient(xa, 0, x0 + GATES.length*w, 0); pr.addColorStop(0, BL); pr.addColorStop(1, PU); g.fillStyle = pr; g.fillRect(xa, 488, xb - xa, 3); }
   };
   const loop = ts => { draw(ts); raf = requestAnimationFrame(loop); };
-  if (RM) draw(800); else raf = requestAnimationFrame(loop);
-  return {stop:() => cancelAnimationFrame(raf)};
+  let hopT = null;
+  if (RM) draw(800);
+  else if (SHARE){ let n = 0; draw(1); const hop = () => { for (let k = 1; k <= 40; k++) draw(1 + n*GD + k*GD/40 - GD/80); n++; }; hop(); hopT = setInterval(hop, GD + 400); }
+  else raf = requestAnimationFrame(loop);
+  return {stop:() => { cancelAnimationFrame(raf); clearInterval(hopT); }};
 }
 
 function heavyHex(){
@@ -1442,7 +1455,7 @@ function mountKingston(el){
 }
 
 function mountRace(el, a){
-  const svg = $('#race', el), U = 640, NV = 24, QX = k => 430 + k*150, HX = 262, BW = 570, END = 16;
+  const svg = $('#race', el), U = SHARE ? 800 : 640, NV = 24, QX = k => 430 + k*150, HX = 262, BW = 570, END = 16;
   const R = rng(21), T = Array.from({length:NV}, () => R() < .5 ? .07 : .93);
   const SW = [0, .62, 1].map(f => T.map(t => .5 + (t - .5)*f*(0.85 + 0.15*R())));
   const G = a === 'general';
@@ -1483,7 +1496,7 @@ function mountRace(el, a){
     E[`d${li}`].style.opacity = t >= L.end ? 1 : 0;
   });
   let raf = 0, t0 = 0, running = false;
-  const loop = ts => { if (!t0) t0 = ts; const t = (ts - t0)/U; draw(Math.min(t, END)); if (t > END + 4.5) t0 = ts; raf = requestAnimationFrame(loop); };
+  const loop = ts => { if (!t0) t0 = ts; const t = (ts - t0)/U; draw(SHARE ? (t >= END ? END : Math.floor(t) + .5) : Math.min(t, END)); if (t > END + 4.5) t0 = ts; raf = requestAnimationFrame(loop); };
   draw(0);
   return {step:s => { if (s >= 1 && !running){ running = true; t0 = 0; if (RM) draw(END); else raf = requestAnimationFrame(loop); } else if (s < 1){ running = false; cancelAnimationFrame(raf); draw(0); } },
           stop:() => cancelAnimationFrame(raf)};
@@ -1537,7 +1550,7 @@ function mountAssembly(el, a){
     $('#aconsbox', svg).style.opacity = s >= 5 ? 1 : 0;
     if (s <= 1) ED.forEach((_, k) => styleEdge(k, 'link'));
     if (s === 2) ED.forEach((_, k) => styleEdge(k, 'plain'));
-    if (s === 3){ const R2 = rng(77); const tick = () => ED.forEach((_, k) => styleEdge(k, R2() < .5 ? 'on' : 'off')); tick(); if (!RM) flick = setInterval(tick, 200); }
+    if (s === 3){ const R2 = rng(77); const tick = () => ED.forEach((_, k) => styleEdge(k, R2() < .5 ? 'on' : 'off')); tick(); if (!RM) flick = setInterval(tick, SHARE ? 700 : 200); }
     if (s >= 4) ED.forEach((_, k) => styleEdge(k, 'final'));
     svg.querySelectorAll('.cl').forEach(c => c.classList.toggle('on', s >= 5));
     cap.textContent = caps[Math.min(s, 5)];
@@ -1694,6 +1707,9 @@ const openPresenter = () => {
 $('#bPres').addEventListener('click', openPresenter);
 const toggleWin = () => { if (document.fullscreenElement) return; $('#app').classList.toggle('present'); requestAnimationFrame(fit); };
 $('#bWin').addEventListener('click', toggleWin);
+const setShare = on => { SHARE = on; try { localStorage.setItem('hadof-share', on ? '1' : '0'); } catch(e){} document.documentElement.classList.toggle('share', on); $('#bShare').setAttribute('aria-pressed', String(on)); const k = st.step; render(false); st.step = Math.min(k, maxStep); applyStep(); };
+$('#bShare').setAttribute('aria-pressed', String(SHARE));
+$('#bShare').addEventListener('click', () => setShare(!SHARE));
 if (PRESENTER){
   st.notes = true; $('#app').classList.add('presenter'); document.title = 'Presenter · ' + document.title;
   const pt = $('#ptimer'); pt.hidden = false; let t0 = Date.now();
@@ -1725,6 +1741,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'm' || k === 'M'){ openSheet(); }
   else if (k === 'f' || k === 'F'){ if (!PRESENTER) toggleFull(); }
   else if (k === 'w' || k === 'W'){ if (!PRESENTER) toggleWin(); }
+  else if (k === 's' || k === 'S'){ setShare(!SHARE); }
   else if (k === 'p' || k === 'P'){ if (!PRESENTER) openPresenter(); }
   else if (k === 'Escape' && $('#app').classList.contains('present') && !document.fullscreenElement){ $('#app').classList.remove('present'); requestAnimationFrame(fit); }
 });
