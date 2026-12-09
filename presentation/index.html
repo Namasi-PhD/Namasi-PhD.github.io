@@ -1083,8 +1083,8 @@ const STATUS = { id:'status', sec:'impact', name:'Now and next', desc:'What is p
   render:a => { const C = [
       ['Demonstrated', 'var(--green)', ['7.1 Mbp genome on ibm_torino', 'Beats full-width QAOA on ibm_kingston', '2.1–3.7× faster on 1–4 QPUs', 'Sub-circuits still classically simulable']],
       ['Scales now', 'var(--accent)', ['45,000 variables, 150-qubit circuits', 'SA-HADOF: 98.8% of SA, 8.6× faster', 'Any sampler plugs in']],
-      ['Needs better hardware', 'var(--warm)', ['Subsolver quality at full width', 'Multi-QPU per-job overhead', 'A genome ~100× larger (12 QPU-hours awarded)']]];
-    return `<h2>${by(a,{general:'What works today, and what needs better hardware', all:'Proof of concept, scalable now, and next'})}</h2>
+      ['Future work', 'var(--warm)', ['Subsolver quality at full width', 'Multi-QPU per-job overhead', 'A genome ~100× larger (12 QPU-hours awarded)']]];
+    return `<h2>${by(a,{general:'What works today, and future work', all:'Proof of concept, scalable now, and next'})}</h2>
       <div class="body cols3" style="gap:44px">${C.map((c, i) => `<div class="stcol" style="--c:${c[1]}"${S(i+1)}><div class="sth">${c[0]}</div><ul>${c[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`; },
   notes:{all:'Left to right: what is shown on hardware, what is usable at scale now (mostly via the classical subsolver), and what waits on better quantum subsolvers or hardware. The 3–5-qubit sub-circuits are classically simulable, so the runs show the execution pattern, not quantum advantage. Subsolver quality at full device width is 49–53% today. Next: a genome ~100× larger on the 12 awarded QPU-hours, and a fault-tolerant resource estimate.', quail:'Be explicit about the split. The proof-of-concept column is real-device evidence; the scales-now column is the decomposition, with SA as subsolver; the right column is where quantum subsolver fidelity, and their kind of expertise, matters.'} };
 
