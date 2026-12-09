@@ -66,6 +66,10 @@ body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--sans);overflow:hid
 .present .vp{background:var(--surface)}
 .present .stage{border:0;border-radius:0;box-shadow:none}
 .present.idle,.present.idle *{cursor:none}
+.presenter .notes{width:min(600px,50vw)}
+.presenter .script p{font-size:18px}
+.presenter #ptimer{font-size:20px;cursor:pointer;color:var(--fg)}
+.presenter #bPres,.presenter #bFull,.presenter #bWin{display:none}
 
 .sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--fg) 35%,transparent)}
 .sheet-card{background:var(--surface);color:var(--fg);width:100%;max-width:820px;max-height:100%;overflow:auto;border-radius:12px;border:1px solid var(--line);padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px}
@@ -514,6 +518,9 @@ dl.spec{font-size:23px;gap:24px 22px;grid-template-columns:130px minmax(0,1fr)}
     <button type="button" class="btn" id="bMods">Modules <kbd class="kbdhint">M</kbd></button>
     <button type="button" class="btn" id="bNotes" aria-pressed="false">Speaker notes <kbd class="kbdhint">N</kbd></button>
     <button type="button" class="btn" id="bFull">Present <kbd class="kbdhint">F</kbd></button>
+    <button type="button" class="btn" id="bWin" title="Hide all controls but stay in this window, for sharing one window in a call">Slides only <kbd class="kbdhint">W</kbd></button>
+    <button type="button" class="btn" id="bPres" title="Open a second window with the script, timer and controls; it stays in sync with this one">Presenter view <kbd class="kbdhint">P</kbd></button>
+    <span class="count" id="ptimer" hidden title="Time since the presenter view opened; click to reset">0:00</span>
   </header>
 
   <div class="main">
@@ -1590,7 +1597,7 @@ function render(atEnd){
   applyStep(); updateChrome();
 }
 function applyStep(){ if (!slideEl) return; if (st.notes) setTimeout(renderNotes, 0); $$('[data-s]', slideEl).forEach(n => n.classList.toggle('on', +n.dataset.s <= st.step));
-  const kd = $('#kdots', slideEl); if (kd) kd.innerHTML = maxStep ? Array.from({length:maxStep + 1}, (_, k) => `<b class="${k <= st.step ? 'on' : ''}"></b>`).join('') : ''; try { cur.step && cur.step(st.step); } catch(e){ console.error(e); } updateCount(); }
+  const kd = $('#kdots', slideEl); if (kd) kd.innerHTML = maxStep ? Array.from({length:maxStep + 1}, (_, k) => `<b class="${k <= st.step ? 'on' : ''}"></b>`).join('') : ''; try { cur.step && cur.step(st.step); } catch(e){ console.error(e); } updateCount(); sync(); }
 function next(){ const d = deck(); if (st.step < maxStep){ st.step++; applyStep(); } else if (st.i < d.length - 1){ st.i++; render(false); } }
 function prev(){ if (st.step > 0){ st.step--; applyStep(); } else if (st.i > 0){ st.i--; render(true); } }
 function go(i){ st.i = i; render(false); }
@@ -1658,6 +1665,37 @@ $('#bClose').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 $('#bPreset').addEventListener('click', () => { delete st.custom[ckey()]; save(); st.i = 0; render(false); renderSheet(); });
 
+/* presenter view: a second window, kept in sync both ways */
+const PRESENTER = new URLSearchParams(location.search).get('view') === 'presenter';
+let chan = null, applying = false, ready = !PRESENTER; try { chan = new BroadcastChannel('hadof-talk-sync'); } catch(e){}
+function sync(){ if (!chan || applying || !ready) return; try { chan.postMessage({aud:st.aud, len:st.len, i:st.i, step:st.step, custom:st.custom}); } catch(e){} }
+if (chan) chan.onmessage = ev => {
+  const v = ev.data || {}; if (v.hello){ if (!PRESENTER) sync(); return; }
+  if (!AUDS.includes(v.aud) || !LENS.includes(v.len)) return;
+  applying = true; ready = true;
+  try {
+    const re = v.aud !== st.aud || v.len !== st.len || JSON.stringify(v.custom || {}) !== JSON.stringify(st.custom);
+    if (re){ st.aud = v.aud; st.len = v.len; st.custom = v.custom || {}; }
+    if (re || v.i !== st.i){ st.i = v.i; render(false); }
+    if (v.step !== st.step){ st.step = Math.max(0, Math.min(v.step, maxStep)); applyStep(); }
+  } finally { applying = false; }
+};
+const openPresenter = () => {
+  const w = window.open(location.pathname + '?view=presenter' + location.hash, 'hadof-presenter', 'width=1200,height=820');
+  const b = $('#bPres');
+  if (!w){ const t = b.innerHTML; b.textContent = 'Pop-up blocked: allow pop-ups, or use the website copy'; setTimeout(() => { b.innerHTML = t; }, 4000); }
+};
+$('#bPres').addEventListener('click', openPresenter);
+const toggleWin = () => { if (document.fullscreenElement) return; $('#app').classList.toggle('present'); requestAnimationFrame(fit); };
+$('#bWin').addEventListener('click', toggleWin);
+if (PRESENTER){
+  st.notes = true; $('#app').classList.add('presenter'); document.title = 'Presenter · ' + document.title;
+  const pt = $('#ptimer'); pt.hidden = false; let t0 = Date.now();
+  const tick = () => { const sec = Math.floor((Date.now() - t0)/1000); pt.textContent = Math.floor(sec/60) + ':' + String(sec % 60).padStart(2, '0'); };
+  setInterval(tick, 1000); pt.addEventListener('click', () => { t0 = Date.now(); tick(); });
+  if (chan) setTimeout(() => chan.postMessage({hello:1}), 50); setTimeout(() => { ready = true; }, 1500);
+}
+
 /* controls */
 $$('#segAud button').forEach(b => b.addEventListener('click', () => { st.aud = b.dataset.v; st.i = 0; save(); render(false); }));
 $$('#segLen button').forEach(b => b.addEventListener('click', () => { st.len = +b.dataset.v; st.i = 0; save(); render(false); }));
@@ -1679,7 +1717,9 @@ document.addEventListener('keydown', e => {
   else if (k === 'Home'){ go(0); } else if (k === 'End'){ go(deck().length - 1); }
   else if (k === 'n' || k === 'N'){ st.notes = !st.notes; renderNotes(); }
   else if (k === 'm' || k === 'M'){ openSheet(); }
-  else if (k === 'f' || k === 'F'){ toggleFull(); }
+  else if (k === 'f' || k === 'F'){ if (!PRESENTER) toggleFull(); }
+  else if (k === 'w' || k === 'W'){ if (!PRESENTER) toggleWin(); }
+  else if (k === 'p' || k === 'P'){ if (!PRESENTER) openPresenter(); }
   else if (k === 'Escape' && $('#app').classList.contains('present') && !document.fullscreenElement){ $('#app').classList.remove('present'); requestAnimationFrame(fit); }
 });
 let sx = null;
