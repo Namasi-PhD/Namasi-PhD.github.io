@@ -14,17 +14,8 @@
   --display:"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;
   --sans:"Inter","Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
   --mono:"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C1013; --surface:#14191D; --sunk:#1B2126; --fg:#E8EAEB; --muted:#9AA2A8; --line:#2D343A;
-  --accent:#86A9FF; --accent-soft:#1E2B4A; --warm:#E8B04E; --warm-soft:#46281A;
-  --green:#57C48E; --green-soft:#16382A; --gold:#E0B84E; --teal:#53BFCB; --red:#F07A6A; --red-soft:#47221D;
-  --nA:#57C48E; --nC:#8EA6FF; --nG:#E0B84E; --nT:#F07A6A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0C1013; --surface:#14191D; --sunk:#1B2126; --fg:#E8EAEB; --muted:#9AA2A8; --line:#2D343A;
-  --accent:#86A9FF; --accent-soft:#1E2B4A; --warm:#E8B04E; --warm-soft:#46281A;
-  --green:#57C48E; --green-soft:#16382A; --gold:#E0B84E; --teal:#53BFCB; --red:#F07A6A; --red-soft:#47221D;
-  --nA:#57C48E; --nC:#8EA6FF; --nG:#E0B84E; --nT:#F07A6A; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -543,12 +534,13 @@ const MODULES = [
 
 { id:'title', sec:'intro', name:'Title', desc:'Talk title, framing line and authors',
   when:{general:10, industry:10, technical:10}, bare:true,
-  render:a => `<div class="title">
+  render:a => `<div class="title"><canvas id="intro" width="840" height="1040" style="position:absolute;right:56px;top:96px;width:420px;height:520px" aria-label="A QUBO matrix grows from 40 to 45,000 variables while the same 5-qubit block sweeps its diagonal and runs on the same small set of qubits"></canvas>
     <div class="label">${a === 'quail' ? 'Prepared for NASA QuAIL · University College Dublin' : 'University College Dublin · School of Computer Science'}</div>
     <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation past the qubit limit, on IBM hardware'})}</h1>
     <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: what the decomposition does, what ran on real devices, what those runs showed, and what scales now versus later.'})}</p>
     <div class="byline"><strong>Namasi G. Sankar</strong><span>Doctoral candidate · with Georgios Miliotis and Simon Caton</span></div>
   </div>`,
+  mount:(el, ctx) => mountIntro(el, ctx.a),
   notes:{general:'Open with the hook: quantum computers are promising but small. My work is about getting useful answers out of them anyway, and the test case is reading a real genome.', industry:'One-line pitch: a framework that lets today’s small quantum processors work on problems many times their size, demonstrated end to end on a real genome.', technical:'Two contributions: HADOF (decomposition with sampled marginals, plus its parallel HPQ variant) and its application to OLC genome assembly on real ONT data, run on ibm_torino.'} },
 
 { id:'agenda', sec:'intro', name:'Agenda', desc:'Built automatically from the sections in this version',
@@ -1217,6 +1209,59 @@ function mountScale(el, a){
     if (stage === 2) sweep(); else { prog = stage === 3 ? E.length : 0; draw(); } };
   set(0);
   return {step:set, stop:() => cancelAnimationFrame(raf)};
+}
+
+function mountIntro(el, a){
+  const cv = $('#intro', el); if (!cv) return {};
+  const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const W = 420, M = 360, X0 = 30, Y0 = 40, K = 5, NS = 40;
+  const PH = [{n:40, d:40, lab:'40', dur:5200}, {n:2313, d:120, lab:'2,313', dur:3600}, {n:45000, d:240, lab:'45,000', dur:3600}];
+  const ink = css('--fg'), mu = css('--muted'), ln = css('--line'), ac = css('--accent'), sf = css('--surface'), sans = css('--sans');
+  const tex = PH.map((p, pi) => { const c = document.createElement('canvas'); c.width = M*2; c.height = M*2; const t = c.getContext('2d'); t.scale(2, 2);
+    const R = rng(31 + pi), cs = M/p.d, gap = pi ? 0 : .9; t.fillStyle = ink;
+    for (let i = 0; i < p.d; i++) for (let j = i; j < p.d; j++){ const v = i === j ? .5 : (R() < .58 ? R()*.34 : 0); if (!v) continue; t.globalAlpha = v;
+      t.fillRect(j*cs, i*cs, Math.max(.5, cs - gap), Math.max(.5, cs - gap)); if (i !== j) t.fillRect(i*cs, j*cs, Math.max(.5, cs - gap), Math.max(.5, cs - gap)); }
+    return c; });
+  // heavy-hex chip fragment: 3 rows of 11, bridges between
+  const CQ = [], CE = [], CY = Y0 + M + 52, cx = c => X0 + 8 + c*(M - 16)/10;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 11; c++){ CQ.push([cx(c), CY + r*22]); if (c) CE.push([r*11 + c - 1, r*11 + c]); }
+  [[0,4,8],[2,6,10]].forEach((cols, r) => cols.forEach(c => { CQ.push([cx(c), CY + r*22 + 11]); CE.push([r*11 + c, CQ.length - 1], [CQ.length - 1, (r+1)*11 + c]); }));
+  const R = rng(5), bits = Array.from({length:NS}, () => R() < .5 ? 1 : 0);
+  let raf = 0, t0 = 0, lit = [], lastStep = -1;
+  const fmtLab = a === 'general' ? 'yes/no choices' : 'QUBO variables';
+  const draw = t => {
+    const total = PH.reduce((x, p) => x + p.dur, 0); let tt = t % total, pi = 0; while (tt > PH[pi].dur){ tt -= PH[pi].dur; pi++; }
+    const P = PH[pi], f = tt/P.dur, fade = Math.min(1, tt/700), prev = PH[(pi + PH.length - 1) % PH.length];
+    g.clearRect(0, 0, W, 520);
+    // header
+    g.fillStyle = mu; g.font = `500 13px ${sans}`; g.textAlign = 'left'; g.fillText(fmtLab.toUpperCase(), X0, Y0 - 12);
+    g.fillStyle = ink; g.font = `700 26px ${sans}`; g.textAlign = 'right'; g.fillText('n = ' + P.lab, X0 + M, Y0 - 10);
+    // matrix
+    g.globalAlpha = 1 - fade; g.drawImage(tex[PH.indexOf(prev)], X0, Y0, M, M); g.globalAlpha = fade; g.drawImage(tex[pi], X0, Y0, M, M); g.globalAlpha = 1;
+    g.strokeStyle = ln; g.lineWidth = 1; g.strokeRect(X0 - .5, Y0 - .5, M + 1, M + 1);
+    // block on the diagonal: fixed k, shrinking against n
+    const sweeps = pi ? 1 : 2, sf2 = (f*sweeps) % 1, sweep = Math.floor(f*sweeps);
+    const nb = Math.ceil(P.n/K), step = pi ? Math.floor(sf2*nb) : Math.floor(sf2*8), pos = pi ? step/nb : step/8;
+    const bs = Math.max(7, M*K/P.n), bx = X0 + pos*(M - bs);
+    g.fillStyle = ac; g.globalAlpha = pi ? .07 : .1; g.fillRect(X0, bx - X0 + Y0, M, bs); g.fillRect(bx, Y0, bs, M); g.globalAlpha = 1;
+    g.strokeStyle = ac; g.lineWidth = 2.5; g.strokeRect(bx, bx - X0 + Y0, bs, bs);
+    if (pi){ g.fillStyle = ac; g.globalAlpha = .18; g.beginPath(); g.arc(bx + bs/2, bx - X0 + Y0 + bs/2, 16, 0, 7); g.fill(); g.globalAlpha = 1; }
+    // solution bits
+    const SY = Y0 + M + 12, cw = M/NS;
+    for (let c = 0; c < NS; c++){ const done = sweep > 0 || (c + .5)/NS <= pos + (pi ? 0 : 1/8); const cxp = X0 + c*cw;
+      g.fillStyle = done ? (bits[c] ? ac : ln) : sf; g.globalAlpha = done ? (sweep > 0 || pi ? 1 : .55) : 1; g.fillRect(cxp + 1, SY, cw - 2, 10); g.globalAlpha = 1;
+      if (!done){ g.strokeStyle = ln; g.lineWidth = 1; g.strokeRect(cxp + 1.5, SY + .5, cw - 3, 9); } }
+    // chip: the same 5 qubits light up for every block
+    const sid = pi*10000 + step; if (sid !== lastStep){ lastStep = sid; const r = Math.floor(R()*3), c0 = Math.floor(R()*7); lit = [0,1,2,3,4].map(k => r*11 + c0 + k); }
+    g.strokeStyle = ln; g.lineWidth = 1.5; CE.forEach(([u, v]) => { g.beginPath(); g.moveTo(...CQ[u]); g.lineTo(...CQ[v]); g.stroke(); });
+    CQ.forEach((q, i) => { const on = lit.includes(i); g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fillStyle = on ? ac : sf; g.fill(); g.strokeStyle = on ? ac : mu; g.lineWidth = 1.1; g.stroke(); });
+    g.fillStyle = mu; g.font = `400 13px ${sans}`; g.textAlign = 'left';
+    g.fillText(a === 'general' ? 'Each piece runs on 5 qubits, however big the problem' : 'Each circuit: k = 5 qubits, independent of n', X0, CY + 44 + 22);
+  };
+  const loop = ts => { if (!t0) t0 = ts; draw(ts - t0); raf = requestAnimationFrame(loop); };
+  if (RM) draw(2600); else raf = requestAnimationFrame(loop);
+  return {stop:() => cancelAnimationFrame(raf)};
 }
 
 function heavyHex(){
