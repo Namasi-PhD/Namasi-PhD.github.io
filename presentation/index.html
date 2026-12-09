@@ -1311,14 +1311,14 @@ function mountScale(el, a){
     g.globalAlpha = 1; g.strokeStyle = ln; g.lineWidth = 1.5;
     QE.forEach(([u, v]) => { g.beginPath(); g.moveTo(...Q[u]); g.lineTo(...Q[v]); g.stroke(); });
     Q.forEach((q, i) => { const c = lit && lit.get(i); g.beginPath(); g.arc(q[0], q[1], c ? 7 : 5.5, 0, 7); g.fillStyle = c || sf; g.fill(); g.strokeStyle = c || mu; g.lineWidth = 1.2; g.stroke(); });
-    if (fly){ const {idx, p, c0, qc, qs, vals} = fly;
+    if (fly){ const {idx, p, c0, qc, qs, vals} = fly, ec = k => css(PAL[E[k].c % PAL.length]), bc = ec(idx[0]);
       if (p < .3){ const f = ease(p/.3), sc = 1 + 2.6*f, cx = c0[0] + (qc[0] - c0[0])*f, cy = c0[1] + (qc[1] - c0[1])*f - Math.sin(Math.PI*f)*60;
-        g.strokeStyle = ac; g.lineWidth = 3; g.save(); g.shadowColor = ac; g.shadowBlur = 10;
-        idx.forEach(k => { const e = E[k]; g.beginPath(); g.moveTo(cx + (P[e.i][0] - c0[0])*sc, cy + (P[e.i][1] - c0[1])*sc); g.lineTo(cx + (P[e.j][0] - c0[0])*sc, cy + (P[e.j][1] - c0[1])*sc); g.stroke(); }); g.restore();
-        g.strokeStyle = ac; g.globalAlpha = .5; g.setLineDash([3, 3]); g.lineWidth = 1.2; idx.forEach(k => { const e = E[k]; g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
+        g.lineWidth = 3; g.save(); g.shadowBlur = 10;
+        idx.forEach(k => { const e = E[k]; g.strokeStyle = g.shadowColor = ec(k); g.beginPath(); g.moveTo(cx + (P[e.i][0] - c0[0])*sc, cy + (P[e.i][1] - c0[1])*sc); g.lineTo(cx + (P[e.j][0] - c0[0])*sc, cy + (P[e.j][1] - c0[1])*sc); g.stroke(); }); g.restore();
+        g.globalAlpha = .5; g.setLineDash([3, 3]); g.lineWidth = 1.2; idx.forEach(k => { const e = E[k]; g.strokeStyle = ec(k); g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.setLineDash([]); g.globalAlpha = 1; }
       else if (p >= .66 && p < .9){ const f = ease((p - .66)/.24);
-        idx.forEach((k, n) => { const [mx, my] = mp(k), [qx, qy] = Q[qs[n]]; g.fillStyle = vals[n] ? ac : sil; g.beginPath(); g.arc(qx + (mx - qx)*f, qy + (my - qy)*f - Math.sin(Math.PI*f)*40, 5, 0, 7); g.fill(); }); }
-      else if (p >= .9){ g.save(); g.shadowColor = ac; g.shadowBlur = 12; g.lineWidth = 2.6; idx.forEach((k, n) => { const e = E[k]; g.strokeStyle = vals[n] ? ac : sil; g.globalAlpha = 1 - (p - .9)/.1*.6; g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.restore(); g.globalAlpha = 1; }
+        idx.forEach((k, n) => { const [mx, my] = mp(k), [qx, qy] = Q[qs[n]]; g.fillStyle = vals[n] ? bc : sil; g.beginPath(); g.arc(qx + (mx - qx)*f, qy + (my - qy)*f - Math.sin(Math.PI*f)*40, 5, 0, 7); g.fill(); }); }
+      else if (p >= .9){ g.save(); g.shadowColor = bc; g.shadowBlur = 12; g.lineWidth = 2.6; idx.forEach((k, n) => { const e = E[k]; g.strokeStyle = vals[n] ? ec(k) : sil; g.globalAlpha = 1 - (p - .9)/.1*.6; g.beginPath(); g.moveTo(...P[e.i]); g.lineTo(...P[e.j]); g.stroke(); }); g.restore(); g.globalAlpha = 1; }
     }
     if (counter){ g.font = `500 15px ${css('--sans')}`; g.fillStyle = mu; g.textAlign = 'left'; g.fillText(counter, LX, LY + 6*sy + 46); }
   };
@@ -1331,7 +1331,7 @@ function mountScale(el, a){
         const c0 = cen(idx), qc = [(Q[qs[0]][0] + Q[qs[2]][0])/2, Q[qs[0]][1]];
         for (let bb = 0; bb < b; bb++) DEMO[bb].forEach(k => done[k] = 1);
         if (p >= .9) idx.forEach(k => done[k] = 1);
-        const lit = new Map(), ac = css('--accent'), sil = css('--silver');
+        const lit = new Map(), ac = css(PAL[E[idx[0]].c % PAL.length]), sil = css('--silver');
         if (p >= .3 && p < .4) qs.forEach(q => lit.set(q, ac));
         else if (p >= .4 && p < .56) qs.forEach(q => lit.set(q, R2() < .5 ? ac : sil));
         else if (p >= .56 && p < .7) qs.forEach((q, n) => lit.set(q, vals[n] ? ac : sil));
@@ -1339,7 +1339,7 @@ function mountScale(el, a){
         raf = requestAnimationFrame(tick); return; }
       const f = Math.min(1, (t - SLOW*BD)/FF), nb = Math.floor(f*NB);
       DEMO.forEach(d => d.forEach(k => done[k] = 1)); for (let bb = 0; bb < nb; bb++) blk(bb).forEach(k => done[k] = 1);
-      const lit = new Map(); if (f < 1){ const qs = tq(nb); qs.forEach(q => lit.set(q, css('--accent'))); }
+      const lit = new Map(); if (f < 1){ const qs = tq(nb), k0 = Math.min(E.length - 1, 3*nb); qs.forEach(q => lit.set(q, css(PAL[E[k0].c % PAL.length]))); }
       draw(null, lit, f < 1 ? `circuit ${Math.min(771, SLOW + 1 + Math.floor(f*(NB - SLOW - 1)))} of 771 · 3 qubits` : '771 of 771 circuits · iteration complete');
       if (f < 1) raf = requestAnimationFrame(tick); };
     if (RM){ done.fill(1); draw(null, null, '771 of 771 circuits'); } else raf = requestAnimationFrame(tick); };
