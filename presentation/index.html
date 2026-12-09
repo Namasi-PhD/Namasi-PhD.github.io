@@ -2,18 +2,18 @@
 <title>HADOF Research Presentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap">
 <style>
 /* Layout: control bar / 16:9 stage scaled to fit (1280x720 design space) / chromosome-ideogram progress track.
    Slides read like genome-browser tracks: a coloured section lane, a headline, then one animated body. */
 :root{
-  --bg:#E9E9E4; --surface:#F8F8F5; --sunk:#EFEFEA; --fg:#15191D; --muted:#5D6369; --line:#DBDBD4;
-  --accent:#2C62D3; --accent-soft:#E0E8F8; --warm:#C07C14; --warm-soft:#F8EDD8;
-  --green:#1E7F4F; --green-soft:#DCEEE2; --gold:#9A720D; --teal:#167480; --red:#CC4B30; --red-soft:#F7E0D9;
-  --nA:#2A8A55; --nC:#2C62D3; --nG:#B07D10; --nT:#C9452F;
-  --display:"Geist","Helvetica Neue","Segoe UI",system-ui,sans-serif;
-  --sans:"Geist","Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
-  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --bg:#EDEDE9; --surface:#F7F7F4; --sunk:#EFEFEB; --fg:#17191C; --muted:#6A6F74; --line:#E0E0DA;
+  --accent:#2F66DC; --accent-soft:#E2EAFB; --warm:#D9962A; --warm-soft:#F9EEDA;
+  --green:#3A9A5C; --green-soft:#E0F0E5; --gold:#B08415; --teal:#2F66DC; --red:#DE5A35; --red-soft:#F9E3DB;
+  --nA:#3A9A5C; --nC:#2F66DC; --nG:#D9962A; --nT:#DE5A35;
+  --display:"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  --sans:"Inter","Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0C1013; --surface:#14191D; --sunk:#1B2126; --fg:#E8EAEB; --muted:#9AA2A8; --line:#2D343A;
@@ -346,6 +346,61 @@ dl.spec{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px 18px;mar
 .gstat .v{font:600 76px/1 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;grid-row:span 2}
 .gstat .k{font:600 21px/1.2 var(--sans);align-self:end}
 .gstat .d{font:400 15px/1.35 var(--mono);color:var(--muted);align-self:start}
+
+/* ---------- video look: quiet, sparse, no boxes ---------- */
+body,.top,.foot,.notes{font-feature-settings:"tnum" 1,"cv11" 1}
+.stage{border:0;border-radius:0;box-shadow:0 1px 0 var(--line)}
+.present .stage{box-shadow:none}
+.slide{padding:46px 64px 42px;gap:14px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--muted)}
+.kicker i{display:none}
+.kicker .pos{display:flex;gap:7px;align-items:center}
+.kicker .pos b{width:6px;height:6px;border-radius:50%;background:var(--fg);opacity:.18;transition:opacity .3s}
+.kicker .pos b.on{opacity:.9}
+.slide h2{font:700 40px/1.12 var(--display);letter-spacing:-.022em;max-width:46ch}
+.lede{font-size:18px;line-height:1.5;max-width:72ch}
+.label{font:600 11.5px/1.3 var(--sans);letter-spacing:.13em}
+.title{padding:88px 64px 0;gap:20px}
+.title h1{margin:10px 0 0;font:700 64px/1.04 var(--display);letter-spacing:-.03em;max-width:18ch}
+.title .lede{font-size:21px;max-width:58ch}
+.byline{font-size:17px}
+.card{border:0;padding:0;gap:10px}
+.card h4{font-weight:600}
+.tile{border:0;padding:0}
+.tile .v{color:var(--fg);font-weight:700}
+.tile[style*="--sec"] .v{color:var(--sec)}
+.callout{border:0;padding:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.callout b{color:var(--fg);font-weight:600}
+.callout small{font-size:14px}
+.finding,.stcol,.hook{border:0;padding-top:0}
+.finding h4{font-weight:700}
+.sth{font-weight:700;display:flex;align-items:center;gap:10px}
+.sth::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.stcol li::before{background:var(--muted)}
+.contact{border:0;padding-top:0;color:var(--muted);font:500 15px/1.4 var(--sans)}
+.bars .track{height:12px;border-radius:6px}
+.rt .track{height:10px}
+.track > span{border-radius:6px}
+.marker{top:-8px;bottom:-8px}
+.rt th{font:600 11.5px/1.2 var(--sans);letter-spacing:.11em}
+.rt td{border-bottom-color:var(--line)}
+.src,.cite{font:400 12.5px/1.35 var(--sans)}
+.caption{font:500 15px/1.3 var(--sans);color:var(--muted)}
+.pbox{border-color:var(--line);background:transparent}
+.pbox.q{background:var(--accent-soft);border-color:var(--accent);border-width:1px}
+.agenda li::before{color:var(--muted)}
+.agenda li{border-bottom-color:var(--line)}
+.asm{background:none;padding:0}
+.gpanel{background:none}
+.eq{font-family:var(--sans)}
+.ideo button{background:var(--fg)!important;opacity:.13}
+.ideo button.done{opacity:.35}
+.ideo button.cur{opacity:.9}
+.chip{background:transparent}
+.gstat .v{font-weight:700;font-size:70px}
+.hxn b{font-weight:700}
+.scrow b{font-weight:700}
+.big-num{font-family:var(--sans)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .seq-in{animation:none}
@@ -491,9 +546,8 @@ const MODULES = [
   render:a => `<div class="title">
     <div class="label">${a === 'quail' ? 'Prepared for NASA QuAIL · University College Dublin' : 'University College Dublin · School of Computer Science'}</div>
     <h1>${by(a,{general:'Solving problems too big for today’s quantum computers', industry:'Running large optimisation workloads on today’s quantum hardware', technical:'Scalable quantum optimisation with HADOF', quail:'Scaling QUBO optimisation past the qubit limit, on IBM hardware'})}</h1>
-    <p class="lede">${by(a,{general:'And using that to piece together a complete bacterial genome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: what the decomposition does, what ran on real devices, what those runs showed, and what scales now versus later.'})}</p>
+    <p class="lede">${by(a,{general:'And using that to assemble a bacterial chromosome from real DNA data.', industry:'HADOF, a decomposition framework that runs past the qubit limit, and a complete bacterial genome assembled on IBM quantum hardware.', technical:'The Hamiltonian Auto-Decomposition Optimisation Framework, its parallel HPQ extension, and genome assembly from real sequencing data on NISQ hardware.', quail:'HADOF: what the decomposition does, what ran on real devices, what those runs showed, and what scales now versus later.'})}</p>
     <div class="byline"><strong>Namasi G. Sankar</strong><span>Doctoral candidate · with Georgios Miliotis and Simon Caton</span></div>
-    <div class="seq" aria-hidden="true"><div class="seq-in">${(() => {const s = seqLetters(140, 42); return s + s;})()}</div></div>
   </div>`,
   notes:{general:'Open with the hook: quantum computers are promising but small. My work is about getting useful answers out of them anyway, and the test case is reading a real genome.', industry:'One-line pitch: a framework that lets today’s small quantum processors work on problems many times their size, demonstrated end to end on a real genome.', technical:'Two contributions: HADOF (decomposition with sampled marginals, plus its parallel HPQ variant) and its application to OLC genome assembly on real ONT data, run on ibm_torino.'} },
 
@@ -666,7 +720,7 @@ const MODULES = [
       </div>
     </div>`,
   mount:(el, ctx) => mountHadof(el, ctx.a),
-  notes:{general:'Let it play. Each column is a small piece solved on three qubits; the bars on the right are what the quantum computer measured; the shading spreads as information flows between pieces, and the quality line climbs toward the best known answer.', industry:'This is a toy run computed live in the page, not a benchmark. Point out that the circuit never grows: three qubits, whatever the problem size.', technical:'Toy: 24-variable sparse QUBO, ordered 3-variable blocks, Boltzmann sampler standing in for QAOA with β increasing per sweep (mirroring one layer added per sweep). Inactive variables enter via p_j; marginals are smoothed. Global candidate = round(p). Not your benchmark data.'} },
+  notes:{general:'Let it play. Each column is a small piece solved on three qubits; the bars on the right are what the quantum computer measured; the shading spreads as information flows between pieces, and the quality line climbs toward the best known answer.', industry:'This is a toy run computed live in the page, not a benchmark. Point out that the circuit never grows: three qubits, whatever the problem size.', technical:'Toy: 24-variable sparse QUBO, ordered 3-variable blocks, Boltzmann sampler standing in for QAOA with β increasing per sweep (mirroring the QAOA depth growing each iteration). Inactive variables enter via p_j; marginals are smoothed. Global candidate = round(p). Not your benchmark data.'} },
 
 { id:'hadof-results', sec:'hadof', name:'HADOF results', desc:'Headline numbers from the ECAI 2025 paper and site',
   when:{general:20, industry:10, technical:10},
@@ -693,10 +747,10 @@ const MODULES = [
     <p class="lede">${by(a,{general:'The first version solved one piece after another. The parallel version hands pieces to several quantum computers at once.', industry:'Subproblems in a sweep become independent jobs, so they can be spread across many CPU cores and quantum processors.', technical:'Gauss–Seidel updates after every subproblem, so one QPU works while the rest wait. Jacobi uses the previous sweep’s marginals, so a whole sweep runs at once.'})}</p>
     <div class="body" style="gap:10px">
       <svg id="race" viewBox="0 0 1150 296" style="width:100%;height:auto" aria-label="Two rows race: a host with marginal probabilities sends subproblems to four QPUs, one at a time in the top row and four at a time in the bottom row"></svg>
-      <div class="callout" style="font-size:18px"${S(2)}>Measured on IBM QPUs: <b>3–5× lower wall-clock time</b>, best-solution quality preserved. <span class="cite">Schematic: 2 sweeps × 8 subproblems on 4 QPUs · arXiv:2604.27836</span></div>
+      <div class="callout" style="font-size:17px"${S(2)}>${by(a,{general:'On IBM quantum computers the parallel version finished <b>2–4× sooner</b>, with no consistent loss of quality.', all:'On IBM Heron QPUs, parallel HADOF cut wall-clock time <b>2.1–2.8× on one QPU</b> and <b>2.7–3.7× on four</b> (100–300 variables), and 2.6× on a 248-variable genome instance. Four QPUs add only 1.1–1.55× over one: about 2.1 s of per-job overhead outweighs ≈0.75 s of device time per concurrent slot.'})}<br><span class="cite">Schematic animation: 2 sweeps × 8 subproblems on 4 QPUs · Sankar, Miliotis &amp; Caton, HPQ · arXiv:2604.27836</span></div>
     </div>`,
   mount:(el, ctx) => mountRace(el, ctx.a),
-  notes:{general:'Press once to start the race. Same work in both rows. The top row uses one machine at a time because each piece waits for the one before; the bottom row uses all four. The bottom row’s pieces share what they learned only at the end of each round, and in practice that costs nothing in quality.', industry:'This is the HPQ framing: the QPU becomes an accelerator you scale horizontally, like GPUs. Press to start the race; watch the time counters.', technical:'Gauss–Seidel vs Jacobi. In the top row the host’s marginal columns flash after every job; in the bottom row they all update together at the end of each sweep. Measured 3–5× wall-clock reduction on IBM QPUs with best-solution quality preserved; the 4× in the animation is schematic.'} },
+  notes:{general:'Press once to start the race. Same work in both rows. The top row uses one machine at a time because each piece waits for the one before; the bottom row uses all four. The bottom row’s pieces share what they learned only at the end of each round, and in practice that costs nothing in quality.', industry:'This is the HPQ framing: the QPU becomes an accelerator you scale horizontally, like GPUs. Press to start the race; watch the time counters.', technical:'Gauss–Seidel vs Jacobi. In the top row the host’s marginal columns flash after every job; in the bottom row they all update together at the end of each sweep. Measured: 2.1–2.8× on one QPU (about four 5-qubit jobs run concurrently on a device) and 2.7–3.7× on four QPUs; best samples 0.82–0.96 of SA with no consistent quality penalty. The systems finding: four QPUs give only 1.1–1.55× over one, because ~2.1 s of per-job overhead (transpile, submit, schedule, retrieve) dominates ~0.75 s of device time per slot. Levers: batching, circuit packing, asynchronous updates. The 4× in the animation is schematic.'} },
 
 { id:'assembly-problem', sec:'genome', name:'Genome assembly', desc:'One morphing animation: reads → overlaps → overlap graph → QUBO sampling → path → sequence',
   when:{general:10, industry:10, technical:10},
@@ -704,7 +758,7 @@ const MODULES = [
     <p class="lede">${by(a,{general:'Sequencers return thousands of overlapping DNA fragments, called reads, in random order. Assembly puts them back together.', industry:'Sequencers return overlapping fragments (reads). Ordering them is an NP-hard routing problem, in the same family as the travelling salesman.', technical:'Overlap–Layout–Consensus: reads are nodes, suffix–prefix overlaps are edges, and the genome is a path through every read, a Hamiltonian path (TSP-like) problem.'})}</p>
     <div class="body" style="gap:12px">
       <div class="asm"><svg id="asg" viewBox="0 0 1150 330" aria-label="Seven reads align by their overlaps, collapse into an overlap graph, candidate edge sets are sampled, one path is chosen and read out as a sequence"></svg><div class="caption" id="acap"></div></div>
-      <div class="facts"${S(5)}><span><i>Pseudomonas aeruginosa</i></span><span><b>7.14 Mbp</b> circular chromosome</span><span><b>21,969</b> nanopore reads</span><span>graph: <b>524</b> reads, <b>2,313</b> overlaps</span>${a === 'general' ? '<span>classical pipelines on supercomputers can take days</span>' : ''}</div>
+      <div class="facts"${S(5)}><span><i>Pseudomonas aeruginosa</i></span><span><b>7.1 Mbp</b> circular chromosome</span><span><b>21,969</b> nanopore reads</span><span>graph: <b>524</b> reads, <b>2,313</b> overlaps</span>${a === 'general' ? '<span>classical pipelines on supercomputers can take days</span>' : ''}</div>
     </div>`,
   mount:(el, ctx) => mountAssembly(el, ctx.a),
   notes:{general:'Five presses: scattered fragments; lined up by matching ends; turned into a map of who overlaps whom, where repeated DNA adds false links; the quantum computer samples combinations of links; the one route through every fragment is read out as the genome.', industry:'Same mathematical shape as vehicle routing: find one route through every node. Real data adds noise and repeats, which create misleading edges, and that is where the optimisation earns its place.', technical:'Press through: unordered reads; suffix–prefix overlaps (tinted); overlap graph with repeat-induced edges (dashed); edge QUBO, one binary per edge, with HADOF sampling candidate edge sets; lowest-penalty structure; consensus. OLC keeps long-read information but the layout is NP-hard; de Bruijn is linear-time but fragile to errors and long repeats.'} },
@@ -725,7 +779,7 @@ const MODULES = [
           <div class="bl">Edge encoding<small>|E|</small></div><div><div class="track on" style="--w:${(2313/274576*100).toFixed(3)}%;--bc:var(--green)"><span style="min-width:4px"></span></div><div class="bv" style="margin-top:6px">2,313</div></div>
           <div class="bl">Permutation (TSP) encoding<small>N²</small></div><div><div class="track on" style="--w:100%;--bc:var(--muted)"><span></span></div><div class="bv" style="margin-top:6px">274,576</div></div>
         </div>
-        <p class="note">${by(a,{general:'About 120 times fewer choices, which is what makes a quantum attempt realistic at all.', all:'≈119× fewer variables. HADOF then splits the 2,313 variables into 771 three-qubit circuits per sweep, on a 133-qubit device.'})}</p>
+        <p class="note">${by(a,{general:'About 120 times fewer choices, which is what makes a quantum attempt realistic at all.', all:'≈119× fewer variables. HADOF then splits the 2,313 variables into 771 three-qubit circuits per iteration, on a 133-qubit device.'})}</p>
       </div>
     </div>`,
   mount:(el, ctx) => mountEdgeQubo(el, ctx.a),
@@ -757,11 +811,11 @@ const MODULES = [
   when:{general:10, industry:10, technical:10},
   render:a => `<h2>${by(a,{general:'A real genome, assembled on a real quantum computer', industry:'99.3% of a bacterial genome recovered on IBM quantum hardware', technical:'A circular genome, assembled on ibm_torino'})}</h2>
     <div class="body ring-wrap">
-      <svg id="ring" viewBox="0 0 400 400" style="width:100%;max-width:400px;height:auto" aria-label="Ring for the 7.14 Mbp circular chromosome, filled to 99.348%">
+      <svg id="ring" viewBox="0 0 400 400" style="width:100%;max-width:400px;height:auto" aria-label="Ring for the 7.1 Mbp circular chromosome, filled to 99.348%">
         <circle cx="200" cy="208" r="158" fill="none" style="stroke:var(--sunk)" stroke-width="30"/>
         <circle id="rarc" cx="200" cy="208" r="158" fill="none" pathLength="100" style="stroke:var(--accent);stroke-dasharray:0 100;transform:rotate(-89.3deg);transform-origin:200px 208px" stroke-width="30"/>
         <line x1="200" y1="36" x2="200" y2="64" style="stroke:var(--muted)" stroke-width="2"/><text x="210" y="30" font-size="13" class="f-muted">0.652% not recovered</text>
-        <text x="200" y="210" text-anchor="middle" font-size="58" font-weight="600" class="f-fg" style="font-family:var(--display);letter-spacing:-2px">7.14 Mbp</text>
+        <text x="200" y="210" text-anchor="middle" font-size="58" font-weight="600" class="f-fg" style="font-family:var(--display);letter-spacing:-2px">7.1 Mbp</text>
         <text x="200" y="244" text-anchor="middle" font-size="19" font-style="italic" class="f-muted" style="font-family:var(--sans)">Pseudomonas aeruginosa</text>
         <text x="200" y="268" text-anchor="middle" font-size="14" class="f-muted">circular bacterial chromosome</text>
       </svg>
@@ -769,10 +823,10 @@ const MODULES = [
         <div class="gstat"><div class="v" style="color:var(--accent)" id="rpct">0%</div><div class="k">genome fraction</div><div class="d">of the reference recovered, best hardware sample</div></div>
         <div class="gstat"${S(1)}><div class="v">1.0</div><div class="k">duplication ratio</div><div class="d">no duplicated sequence (1.0 is ideal)</div></div>
         <div class="gstat"${S(2)}><div class="v">17×</div><div class="k">larger than the QPU</div><div class="d">2,313 variables on 133-qubit ibm_torino</div></div>
-        ${tech(a) ? `<div class="cite"${S(3)}>Simulated annealing and ideal-simulation HADOF: 100%. Reads kept after repair: 206–263, vs 509 for Unicycler.</div>` : ''}
+        ${tech(a) ? `<div class="cite"${S(3)}>Simulated annealing and ideal-simulation HADOF: 100%. Without the QUBO, DFS on the string graph alone recovers 44.7%.</div>` : ''}
       </div>
     </div>
-    <div class="callout" style="font-size:17px"${S(tech(a) ? 3 : 2)}>${by(a,{general:'To our knowledge, the first complete genome assembled from real sequencing data on a quantum computer, over 100 times longer than anything assembled on quantum hardware before.', all:'To our knowledge, the first complete genome assembled from real sequencing data on quantum hardware, and over 100× longer than sequences in previous hardware studies.'})}</div>`,
+    <div class="callout" style="font-size:17px"${S(tech(a) ? 3 : 2)}>${by(a,{general:'To our knowledge, the first circular bacterial chromosome assembled on a quantum computer, over 100 times larger than previous hardware demonstrations.', all:'To our knowledge, the first circular bacterial chromosome assembled on quantum hardware, from real reads and the unmodified Unicycler string graph: over 100× larger than previous hardware demonstrations.'})}</div>`,
   mount:el => { const arc = $('#rarc', el), pc = $('#rpct', el), T = 99.348; let raf = 0;
     if (RM){ arc.style.strokeDasharray = `${T} 100`; pc.textContent = T.toFixed(3) + '%'; return {}; }
     const t0 = performance.now(), D = 2400, tick = t => { const f = Math.min(1, (t - t0)/D), e = 1 - Math.pow(1 - f, 3), v = T*e; arc.style.strokeDasharray = `${v.toFixed(3)} 100`; pc.textContent = v.toFixed(3) + '%'; if (f < 1) raf = requestAnimationFrame(tick); };
@@ -819,7 +873,7 @@ const MODULES = [
       </svg>
       <div class="road">
         <div class="now"${S(1)}><b>Today · NISQ</b><span>HADOF scales optimisation past the qubit limit on current devices.</span></div>
-        <div${S(2)}><b>More QPUs</b><span>Parallel HADOF spreads subproblems across processors (3–5× faster).</span></div>
+        <div${S(2)}><b>More QPUs</b><span>Parallel HADOF runs a sweep at once: 2.7–3.7× faster on four IBM QPUs.</span></div>
         <div${S(3)}><b>Fault-tolerant hardware</b><span>The same algorithms run larger, cleaner subproblems as hardware improves.</span></div>
       </div>
     </div>`,
@@ -871,8 +925,8 @@ const MODULES = [
   render:a => `<h2>Thank you. Questions?</h2>
     <div class="body cols2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:40px">
       <ul class="pubs">
-        <li>Quantum Genome Assembly of a Complete Bacterial Chromosome from Real Sequencing Data on NISQ Hardware<span>Sankar, Miliotis, Caton</span></li>
-        <li>Towards High Performance Quantum Computing (HPQ): Parallelisation of HADOF<span>Sankar, Miliotis, Caton · arXiv:2604.27836 (2026)</span></li>
+        <li>Quantum genome assembly of a bacterial chromosome from Real Sequencing Data on NISQ Hardware<span>Sankar, Miliotis, Caton</span></li>
+        <li>Towards High Performance Quantum (HPQ) computing: co-designing multi-QPU execution for decomposed QUBO optimisation<span>Sankar, Miliotis, Caton · arXiv:2604.27836 (2026)</span></li>
         <li>Scalable quantum optimisation using HADOF<span>Sankar, Miliotis, Caton · AIQxQIA @ ECAI 2025, CEUR-WS 4153</span></li>
         ${a === 'general' ? '' : `<li>Quantum-Enhanced Resilient RL Using Causal Inference<span>Sankar, Khandelwal, Chandra · COMSNETS 2024</span></li>
         <li>The carbon premium: Correlation or causality?<span>Sankar, Nag, Chakrabarty, Basu · Energy Economics 2024</span></li>`}
@@ -897,12 +951,12 @@ const KINGSTON = { id:'kingston', sec:'hadof', name:'Small circuits under noise'
       <div style="display:flex;flex-direction:column;gap:24px">
         <div class="tile" style="--sec:var(--red)"${S(1)}><div class="v">0.49</div><p>full-width QAOA at 50 variables</p></div>
         <div class="tile" style="--sec:var(--green)"${S(2)}><div class="v">0.92</div><p>HADOF at 50 variables</p></div>
-        <p class="note" style="font-size:16px"${S(2)}>${by(a,{general:'Quality: how close the best answer came to the true optimum.', all:'Quality: best sampled objective ÷ CPLEX optimum. In simulated benchmarks, 5-qubit subproblems also beat 10-qubit ones (ECAI 2025).'})}</p>
+        <p class="note" style="font-size:16px"${S(2)}>${by(a,{general:'Quality: how close the best answer came to a strong classical method.', all:'Quality: best sample ÷ simulated annealing. Mean samples tell the same story: monolithic falls from 0.21 to 0.02, HADOF holds 0.48–0.53.'})}</p>
       </div>
     </div>
-    <div class="src">Sankar, Miliotis &amp; Caton · HPQ paper, arXiv:2604.27836</div>`,
+    <div class="src">Sankar, Miliotis &amp; Caton · HPQ, Table I · arXiv:2604.27836</div>`,
   mount:el => mountKingston(el),
-  notes:{general:'First press draws the single big circuit falling apart as problems grow; second press draws HADOF staying close to the best answer.', all:'Two presses: full-width QAOA first, then HADOF. The width/depth wall in one chart: the full circuit loses fidelity as it grows, while 5-qubit subcircuits stay shallow. This is the core reason decomposition helps on today’s devices, not only that it fits.', quail:'Two presses. Lead with this: same instances, same device, CPLEX-normalised. Full-width QAOA degrades to 0.49 at 50 variables; HADOF with 5-qubit circuits holds 0.92. Expect questions on depth, transpilation and shots; have those numbers ready.'} };
+  notes:{general:'First press draws the single big circuit falling apart as problems grow; second press draws HADOF staying close to the best answer.', all:'Two presses: full-width QAOA first, then HADOF. The width/depth wall in one chart: a dense 50-variable QUBO needs 1,225 two-qubit interactions per layer, and on heavy-hex the SWAP chains grow with n; 5-qubit subcircuits stay shallow. Decomposition turns a fidelity problem into a throughput problem. This is the core reason decomposition helps on today’s devices, not only that it fits.', quail:'Two presses. Lead with this: same instances, same device, normalised to simulated annealing. Full-width QAOA degrades to 0.49 at 50 variables; HADOF with 5-qubit circuits holds 0.92. Expect questions on depth, transpilation and shots; have those numbers ready.'} };
 
 const TORINO = { id:'torino', sec:'genome', name:'The ibm_torino run', desc:'Execution details of the genome run and its sample yield vs simulation',
   when:{general:0, industry:45, technical:45},
@@ -912,10 +966,11 @@ const TORINO = { id:'torino', sec:'genome', name:'The ibm_torino run', desc:'Exe
     <div class="body cols2" style="grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:46px">
       <dl class="spec">
         <dt>Problem</dt><dd>2,313 edge variables from a 524-read string graph</dd>
-        <dt>Circuits</dt><dd>3 qubits each, contiguous blocks: 771 circuits per sweep</dd>
-        <dt>Ansatz</dt><dd>Trotterised QAOA, one layer added per sweep, up to 15 layers</dd>
+        <dt>Circuits</dt><dd>3 qubits each: 771 circuits per iteration, at most three two-qubit interactions per layer</dd>
+        <dt>Depth</dt><dd>Annealing-schedule QAOA: 3 layers in iteration 1, +3 each iteration, 15 by the fifth</dd>
         <dt>Angles</dt><dd>Fixed ramp β<sub>m</sub> = 1 − m/15, γ<sub>m</sub> = m/15, so no classical optimisation loop on hardware</dd>
-        <dt>Output</dt><dd>5,000 sampled assemblies, then repair, polishing and QUAST</dd>
+        <dt>Run</dt><dd>3,855 jobs, 5.4 million shots, ≈3.2 h of QPU time (February 2026)</dd>
+        <dt>Output</dt><dd>5,000 sampled assemblies, then DFS repair, polishing and QUAST</dd>
       </dl>
       <div style="display:flex;flex-direction:column;gap:26px">
         <div${S(1)}><div class="label" style="margin-bottom:12px">Best sample · genome recovered</div>
@@ -924,8 +979,8 @@ const TORINO = { id:'torino', sec:'genome', name:'The ibm_torino run', desc:'Exe
           <div class="bars" style="grid-template-columns:minmax(0,200px) minmax(0,1fr) 84px;gap:10px 14px">${bar('Simulated annealing',100,'398','var(--muted)')}${bar('HADOF, ideal simulation',(48/398*100).toFixed(1),'48','var(--accent)')}${bar('HADOF on ibm_torino',(2/398*100).toFixed(2),'2','var(--green)')}</div></div>
       </div>
     </div>
-    <div class="src">Sankar, Miliotis &amp; Caton · Quantum genome assembly, bioRxiv 2026 · ENA run ERR13577262</div>`; },
-  notes:{all:'Left is the execution recipe; right is what came out. Best hardware sample recovered 99.35% of the genome with no duplication. The honest part is the yield: 2 of 5,000 hardware samples clear the bar, against 48 in ideal simulation. That gap is the noise budget.', quail:'Stress for this group: no variational loop on hardware, just a fixed linear ramp with one layer per sweep, so the cost is shots, not optimiser iterations. Then the yield: 2 of 5,000 on ibm_torino vs 48 in ideal simulation. That gap is exactly what better subsolvers, angle setting and mitigation would close.'} };
+    <div class="src">Sankar, Miliotis &amp; Caton · Quantum genome assembly of a bacterial chromosome, bioRxiv 2026 · ENA ERR13577262</div>`; },
+  notes:{all:'Left is the execution recipe; right is what came out. Best hardware sample recovered 99.35% of the genome with no duplication. The honest part is the yield: 2 of 5,000 hardware samples clear the bar, against 48 in ideal simulation. That gap is the noise budget.', quail:'Stress for this group: no variational loop on hardware, just a fixed annealing ramp (3 → 15 layers over five iterations), so the cost is shots, not optimiser iterations. Three qubits was chosen because it gave the best assembly accuracy on smaller graphs. Then the yield: 2 of 5,000 on ibm_torino vs 48 in ideal simulation. That gap is exactly what better subsolvers, angle setting and mitigation would close.'} };
 
 const AACHEN = { id:'aachen', sec:'scale', name:'Topology-aware HADOF', desc:'Preliminary ibm_aachen results: 150-qubit circuits, 22,350 and 45,000 variables (results only)',
   when:{general:45, industry:20, technical:20},
@@ -952,8 +1007,8 @@ const AACHEN = { id:'aachen', sec:'scale', name:'Topology-aware HADOF', desc:'Pr
 const LESSONS = { id:'lessons', sec:'lessons', name:'What the runs showed', desc:'Three findings from hardware: shallow beats wide, energy ≠ answer, the subsolver sets the ceiling',
   when:{general:0, industry:45, technical:20},
   render:a => { const F = [
-      ['Shallow beats wide', 'Under noise, many small circuits beat one big one.', '5-qubit HADOF 0.92 vs full-width QAOA 0.49 at 50 variables on ibm_kingston. In simulation, 5-qubit subproblems also beat 10-qubit ones.', 'Size subproblems to the device’s depth budget, not its qubit count.'],
-      ['The energy is not the answer', 'The QUBO objective is a weak guide to what you actually want.', 'Across 5,000 assembly samples, energy barely tracks genome fraction; reads kept after repair track it closely.', 'Sample many candidates and rank them by a domain metric.'],
+      ['Shallow beats wide', 'Under noise, many small circuits beat one big one.', 'At 50 variables on ibm_kingston, 5-qubit HADOF reached 0.92 of SA; one full-width circuit reached 0.49.', 'Size subproblems to the device’s depth budget, not its qubit count.'],
+      ['The energy is not the answer', 'The QUBO objective is a weak guide to what you actually want.', 'Across 15,000 sampled assemblies, energy and genome fraction are decoupled; reads kept and path length track it. On ϕX174, no hardware sample hit the optimum, yet over half gave the correct sequence after post-processing.', 'Good enough for the workflow beats optimal for the QUBO. Rank samples by a domain metric.'],
       ['The subsolver sets the ceiling', 'The decomposition holds up; the noisy sampler is what limits quality.', 'Same 150-qubit groups on ibm_aachen: SA subsolver 98.5–98.8% of full SA, QAOA subsolver 49–53%.', 'Every gain in subsolver fidelity carries straight through.']];
     return `<h2>What the hardware runs showed</h2>
       <div class="body cols3" style="gap:34px;margin-top:12px">${F.map((f, i) => `<div class="finding"${S(i+1)}><h4>${f[0]}</h4><p class="claim">${f[1]}</p><p class="ev"><span class="label">Evidence</span>${f[2]}</p><p class="so"><span class="label">So</span>${f[3]}</p></div>`).join('')}</div>`; },
@@ -962,9 +1017,9 @@ const LESSONS = { id:'lessons', sec:'lessons', name:'What the runs showed', desc
 const STATUS = { id:'status', sec:'impact', name:'Now and next', desc:'What is proof of concept, what scales today, what needs better hardware',
   when:{general:45, industry:20, technical:20},
   render:a => { const C = [
-      ['Demonstrated', 'var(--green)', 'Proof of concept on real devices', ['Genome assembly end to end on ibm_torino: one 7.14 Mbp chromosome, 99.35% recovered', 'HADOF-QAOA ahead of full-width QAOA on ibm_kingston, 10–50 variables', 'Parallel HADOF across four IBM QPUs']],
+      ['Demonstrated', 'var(--green)', 'Proof of concept on real devices', ['Genome assembly end to end on ibm_torino: a 7.1 Mbp chromosome, 99.348% recovered', 'HADOF ahead of full-width QAOA on ibm_kingston, 10–50 variables', 'Parallel HADOF: 2.1–3.7× faster on one to four IBM QPUs', 'Sub-circuits of 3–5 qubits are still classically simulable: these show the pattern, not quantum advantage']],
       ['Scales now', 'var(--accent)', 'Usable at this size today', ['45,000-variable dense QUBOs as 300 circuits of 150 qubits', 'SA-HADOF at 98.8% of full SA and 8.6× faster', 'Any sampler plugs in: SA, QAOA, annealing, FALQON']],
-      ['Needs better hardware', 'var(--warm)', 'Where the quantum subsolver has to improve', ['Subsolver quality at full device width: 49–53% today', 'Hardware yield: 2 of 5,000 samples, vs 48 in ideal simulation', 'Next: a genome ~100× larger on 12 awarded QPU-hours, and a fault-tolerant resource estimate']]];
+      ['Needs better hardware', 'var(--warm)', 'Where the quantum subsolver has to improve', ['Subsolver quality at full device width: 49–53% today', 'Multi-QPU scaling: per-job overhead, not device time, sets the limit', 'Next: a genome ~100× larger on 12 awarded QPU-hours, and a fault-tolerant resource estimate']]];
     return `<h2>${by(a,{general:'What works today, and what needs better hardware', all:'Proof of concept, scalable now, and next'})}</h2>
       <div class="body cols3" style="gap:30px;margin-top:10px">${C.map((c, i) => `<div class="stcol" style="--c:${c[1]}"${S(i+1)}><div class="sth">${c[0]}</div><p class="sts">${c[2]}</p><ul>${c[3].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`; },
   notes:{all:'Left to right: what is shown on hardware, what is usable at scale now (mostly via the classical subsolver), and what waits on better quantum subsolvers or hardware.', quail:'Be explicit about the split. The proof-of-concept column is real-device evidence; the scales-now column is the decomposition, with SA as subsolver; the right column is where quantum subsolver fidelity, and their kind of expertise, matters.'} };
@@ -992,7 +1047,7 @@ const SCALEMOD = { id:'hadof-scale', sec:'genome', name:'Splitting the genome pr
       <div class="caption" id="sccap"></div><i${S(3)} hidden></i>
     </div>`,
   mount:(el, ctx) => mountScale(el, ctx.a),
-  notes:{general:'Three presses. The graph on the left is the real problem: every line is a yes/no choice. It is 17 times bigger than the quantum computer on the right. HADOF splits it into pieces, solves the pieces three qubits at a time, and stitches the answers into one.', all:'Three presses: split into blocks; the sweep, 771 three-qubit circuits per sweep, with processed variables settling; then the stitched solution. The graph is drawn from synthetic positions with the real counts (524 nodes, 2,313 edges); the lattice is illustrative.', quail:'Three presses. Real counts, synthetic layout. Point out the circuit counter: 771 three-qubit circuits per sweep, on a 133-qubit device, with no variational loop. This is the run whose results come next.'} };
+  notes:{general:'Three presses. The graph on the left is the real problem: every line is a yes/no choice. It is 17 times bigger than the quantum computer on the right. HADOF splits it into pieces, solves the pieces three qubits at a time, and stitches the answers into one.', all:'Three presses: split into blocks; the sweep, 771 three-qubit circuits per iteration, with processed variables settling; then the stitched solution. The graph is drawn from synthetic positions with the real counts (524 nodes, 2,313 edges); the lattice is illustrative.', quail:'Three presses. Real counts, synthetic layout. Point out the circuit counter: 771 three-qubit circuits per iteration, on a 133-qubit device, with no variational loop. This is the run whose results come next.'} };
 
 const insertAfter = (id, m) => { const k = MODULES.findIndex(x => x.id === id); MODULES.splice(k + 1, 0, m); };
 insertAfter('hpq', KINGSTON); insertAfter('assembly-problem', SCALEMOD); insertAfter('assembly-results', TORINO); insertAfter('insight', AACHEN); insertAfter('aachen', LESSONS); insertAfter('lessons', STATUS); insertAfter('limits', COLLAB);
@@ -1152,7 +1207,7 @@ function mountScale(el, a){
   };
   const caps = a === 'general'
     ? ['The real problem: 2,313 yes/no choices. The quantum computer has 133 qubits.', 'HADOF splits it into small pieces', 'Each piece fits on 3 qubits: solve them one by one', 'Stitch the answers together: solved']
-    : ['2,313 binary variables; ibm_torino has 133 qubits', 'Split into blocks of variables', 'Sweep: 771 three-qubit circuits, each sees the rest through marginals', 'Stitched: one global candidate'];
+    : ['2,313 binary variables; ibm_torino has 133 qubits', 'Split into blocks of variables', 'One iteration: 771 three-qubit circuits, each seeing the rest through marginals', 'Stitched: one global candidate'];
   const sweep = () => { cancelAnimationFrame(raf); prog = 0; const t0 = performance.now(), DUR = 6500;
     const tick = t => { const f = Math.min(1, (t - t0)/DUR); prog = Math.floor(f*E.length/3)*3; const b = Math.min(132, Math.floor(R()*126)); qlit = [b, b + 1, b + 2].filter(x => x < 105 && (x % 15) < 13 ? true : x < 133); draw(); if (f < 1) raf = requestAnimationFrame(tick); else { qlit = []; draw(); } };
     if (RM){ prog = E.length; draw(); } else raf = requestAnimationFrame(tick); };
@@ -1342,14 +1397,15 @@ function render(atEnd){
   try { cur.stop && cur.stop(); } catch(e){}
   const m = d[st.i], ctx = {a:st.aud, deck:d, idx:st.i};
   const sec = SECTIONS[m.sec];
-  stage.innerHTML = `<section class="slide" style="--sec:${sec.c}">${m.bare ? '' : `<div class="kicker"><i></i>${sec.name}<span class="pos">${String(st.i+1).padStart(2,'0')} / ${String(d.length).padStart(2,'0')}</span></div>`}${m.render(st.aud, ctx)}</section>`;
+  stage.innerHTML = `<section class="slide" style="--sec:${sec.c}">${m.bare ? '' : `<div class="kicker"><i></i>${sec.name}<span class="pos" id="kdots"></span></div>`}${m.render(st.aud, ctx)}</section>`;
   slideEl = stage.firstElementChild;
   cur = (m.mount && m.mount(slideEl, ctx)) || {};
   maxStep = Math.max(0, ...$$('[data-s]', slideEl).map(n => +n.dataset.s));
   st.step = atEnd ? maxStep : 0;
   applyStep(); updateChrome();
 }
-function applyStep(){ if (!slideEl) return; $$('[data-s]', slideEl).forEach(n => n.classList.toggle('on', +n.dataset.s <= st.step)); try { cur.step && cur.step(st.step); } catch(e){ console.error(e); } updateCount(); }
+function applyStep(){ if (!slideEl) return; $$('[data-s]', slideEl).forEach(n => n.classList.toggle('on', +n.dataset.s <= st.step));
+  const kd = $('#kdots', slideEl); if (kd) kd.innerHTML = maxStep ? Array.from({length:maxStep + 1}, (_, k) => `<b class="${k <= st.step ? 'on' : ''}"></b>`).join('') : ''; try { cur.step && cur.step(st.step); } catch(e){ console.error(e); } updateCount(); }
 function next(){ const d = deck(); if (st.step < maxStep){ st.step++; applyStep(); } else if (st.i < d.length - 1){ st.i++; render(false); } }
 function prev(){ if (st.step > 0){ st.step--; applyStep(); } else if (st.i > 0){ st.i--; render(true); } }
 function go(i){ st.i = i; render(false); }
