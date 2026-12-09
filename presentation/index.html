@@ -1288,6 +1288,12 @@ function mountScale(el, a){
   const blk = b => [3*b, 3*b + 1, 3*b + 2].filter(k => k < E.length);
   const tq = b => { const r = (b*3 + 1) % 7, c = 2 + (b*4) % 10; return [r*15 + c, r*15 + c + 1, r*15 + c + 2]; };
   const mp = k => [(P[E[k].i][0] + P[E[k].j][0])/2, (P[E[k].i][1] + P[E[k].j][1])/2];
+  // the slow demo blocks: connected 3-edge sub-graphs from four different parts of the graph
+  const adj = new Map(); E.forEach((e, k) => [e.i, e.j].forEach(v => { if (!adj.has(v)) adj.set(v, []); adj.get(v).push(k); }));
+  const near = (x, y) => { let b = 0, bd = 1e9; P.forEach((p, i) => { const d = (p[0]-x)**2 + (p[1]-y)**2; if (d < bd){ bd = d; b = i; } }); return b; };
+  const DEMO = [-2.3, -0.6, 0.95, 2.55].map(th => { const n0 = near(CX + Math.cos(th)*RAD*.6, CY + Math.sin(th)*RAD*.6), got = [], seen = new Set([n0]), q = [n0];
+    while (q.length && got.length < 3){ const v = q.shift(); for (const k of (adj.get(v) || [])){ if (got.length >= 3) break; if (got.includes(k)) continue; got.push(k); const o = E[k].i === v ? E[k].j : E[k].i; if (!seen.has(o)){ seen.add(o); q.push(o); } } }
+    return got; });
   const cen = idx => { const m = idx.map(mp); return [m.reduce((x, p) => x + p[0], 0)/m.length, m.reduce((x, p) => x + p[1], 0)/m.length]; };
   let stage = 0, raf = 0, t0 = 0, R2 = rng(5);
   const draw = (fly, lit, counter) => {
@@ -1321,9 +1327,9 @@ function mountScale(el, a){
     : ['2,313 binary variables; ibm_torino has 133 qubits', 'Split into blocks of variables', 'Each block: pulled out, solved on 3 qubits, put back; 771 circuits per iteration', 'Stitched: one global candidate'];
   const run = () => { cancelAnimationFrame(raf); done.fill(0); t0 = 0; R2 = rng(5);
     const tick = ts => { if (!t0) t0 = ts; const t = ts - t0;
-      if (t < SLOW*BD){ const b = Math.floor(t/BD), p = (t % BD)/BD, idx = blk(b), qs = tq(b), vals = idx.map(k => E[k].t);
+      if (t < SLOW*BD){ const b = Math.floor(t/BD), p = (t % BD)/BD, idx = DEMO[b], qs = tq(b), vals = idx.map(k => E[k].t);
         const c0 = cen(idx), qc = [(Q[qs[0]][0] + Q[qs[2]][0])/2, Q[qs[0]][1]];
-        for (let bb = 0; bb < b; bb++) blk(bb).forEach(k => done[k] = 1);
+        for (let bb = 0; bb < b; bb++) DEMO[bb].forEach(k => done[k] = 1);
         if (p >= .9) idx.forEach(k => done[k] = 1);
         const lit = new Map(), ac = css('--accent'), sil = css('--silver');
         if (p >= .3 && p < .4) qs.forEach(q => lit.set(q, ac));
@@ -1331,10 +1337,10 @@ function mountScale(el, a){
         else if (p >= .56 && p < .7) qs.forEach((q, n) => lit.set(q, vals[n] ? ac : sil));
         draw({idx, p, c0, qc, qs, vals}, lit, `circuit ${b + 1} of 771 · 3 qubits`);
         raf = requestAnimationFrame(tick); return; }
-      const f = Math.min(1, (t - SLOW*BD)/FF), nb = SLOW + Math.floor(f*(NB - SLOW));
-      for (let bb = 0; bb < nb; bb++) blk(bb).forEach(k => done[k] = 1);
+      const f = Math.min(1, (t - SLOW*BD)/FF), nb = Math.floor(f*NB);
+      DEMO.forEach(d => d.forEach(k => done[k] = 1)); for (let bb = 0; bb < nb; bb++) blk(bb).forEach(k => done[k] = 1);
       const lit = new Map(); if (f < 1){ const qs = tq(nb); qs.forEach(q => lit.set(q, css('--accent'))); }
-      draw(null, lit, f < 1 ? `circuit ${Math.min(771, nb + 1)} of 771 · 3 qubits` : '771 of 771 circuits · iteration complete');
+      draw(null, lit, f < 1 ? `circuit ${Math.min(771, SLOW + 1 + Math.floor(f*(NB - SLOW - 1)))} of 771 · 3 qubits` : '771 of 771 circuits · iteration complete');
       if (f < 1) raf = requestAnimationFrame(tick); };
     if (RM){ done.fill(1); draw(null, null, '771 of 771 circuits'); } else raf = requestAnimationFrame(tick); };
   const set = s => { stage = Math.min(s, 3); cancelAnimationFrame(raf);
