@@ -486,3 +486,25 @@ details.fold h4:first-of-type{margin-top:.6em}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* ---------- interactive qubit (home, _includes/qubit.html) ---------- */
+.qubit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.qubit > *{min-width:0}
+.home-section.qubit h2,.qubit h2{text-align:left;font:800 clamp(30px,4vw,44px)/1.1 var(--display);letter-spacing:-.02em;margin:14px 0 16px;color:var(--fg)}
+.qubit p{color:var(--muted);margin:0 0 20px}
+.qubit-view{position:relative;height:clamp(320px,42vw,500px)}
+.qubit canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;border-radius:18px}
+.qubit canvas:active{cursor:grabbing}
+.qubit canvas:focus-visible,.qubit button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.qubit-gates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qubit button{min-width:46px;min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--glass-line);background:var(--glass);color:var(--fg);font:600 16px/1 var(--sans);cursor:pointer}
+.qubit button:hover{border-color:var(--c,var(--teal))}
+.qubit button.on{background:var(--c);border-color:var(--c);color:var(--bg)}
+.qubit button:disabled{opacity:.45;cursor:default}
+.qubit-bar{display:grid;grid-template-columns:4.6em 1fr 3em;gap:12px;align-items:center;font-size:16px;color:var(--fg-soft);font-variant-numeric:tabular-nums}
+.qubit-bar i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.qubit-bar b{display:block;height:100%;width:100%;background:var(--violet)}
+.qubit-bar.one b{width:0;background:var(--teal)}
+.qubit .qubit-hint{font-size:15px;margin:16px 0 0}
+.qubit-none{display:grid;place-items:center;height:100%;text-align:center}
+@media (max-width:760px){ .qubit{grid-template-columns:minmax(0,1fr)} .qubit-view{height:min(86vw,400px)} }

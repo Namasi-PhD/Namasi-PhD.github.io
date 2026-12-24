@@ -1,0 +1,14 @@
+<section class="home-section qubit" id="qubit" data-three="{{ '/assets/js/three.r128.min.js' | relative_url }}">
+  <div class="qubit-view"><canvas tabindex="0" role="img" aria-label="Rotatable 3D Bloch sphere showing the state of one qubit. Arrow keys turn it."></canvas></div>
+  <div class="qubit-panel">
+    <span class="kicker">Try it</span>
+    <h2>Turn a qubit yourself</h2>
+    <p>A bit is 0 or 1. A qubit can point anywhere on this sphere, and each gate rotates it around an axis. How far it leans towards the top or bottom sets the chance of reading 0 or 1.</p>
+    <div class="qubit-gates" role="group" aria-label="Gates"></div>
+    <div class="qubit-gates"><button type="button" data-act="play" aria-pressed="false">Play sequence</button><button type="button" data-act="reset">Reset to |0⟩</button></div>
+    <div class="qubit-bar"><span>Reads 0</span><i><b></b></i><output>100%</output></div>
+    <div class="qubit-bar one"><span>Reads 1</span><i><b></b></i><output>0%</output></div>
+    <p class="qubit-hint">Drag the sphere to look around it.</p>
+  </div>
+</section>
+<script src="{{ '/assets/js/qubit.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
